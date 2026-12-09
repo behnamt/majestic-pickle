@@ -15,6 +15,8 @@ One folder per experiment. Each has a sketch (`.ino`) and a `README.md` with wir
 Arduino IDE 2 (or `arduino-cli`) with the **esp32 by Espressif Systems** board package, version 3.3.5 or newer.
 Tested with 4.0.0. That version defines its own `BOOT_PIN`, so sketches name the button `BUTTON_PIN`.
 
+Libraries (Library Manager): **ArduinoJson** 7, from Experiment 03.
+
 | Setting (Tools menu) | Value |
 |---|---|
 | Board | Waveshare ESP32-S3-Zero |
@@ -32,4 +34,5 @@ See [docs/experiment-plan.md](docs/experiment-plan.md) for all 15 and [docs/pin-
 | # | Folder | Status |
 |---|---|---|
 | 01 | [01-hello-board](01-hello-board/) | Passed |
-| 02 | [02-gesture-lab](02-gesture-lab/) | Ready to run |
+| 02 | [02-gesture-lab](02-gesture-lab/) | Passed |
+| 03 | [03-gemini-text-chat](03-gemini-text-chat/) | Ready to run: needs `secrets.h` |

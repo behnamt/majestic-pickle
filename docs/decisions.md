@@ -13,12 +13,16 @@
 | Dec 2026 | Settings through a web page | Nothing to install |
 | 9 Dec 2026 | Arduino (esp32 core 3.3.5+), board "Waveshare ESP32-S3-Zero", PSRAM enabled | Simplest toolchain with official board support |
 | 9 Dec 2026 | Experiments in this git repo, one folder each | History of what worked |
+| 9 Dec 2026 | Ask Gemini Live for AUDIO and read text from `outputAudioTranscription` | Conversational Live models are audio-only; TEXT is rejected |
+| 9 Dec 2026 | Own small WebSocket client (`WsClient.h`) instead of the arduinoWebSockets library | The library drops close reasons, which carry Gemini's error messages |
+| 9 Dec 2026 | TLS checked against the core's built-in CA bundle | Nothing pinned to expire; costs about 70 KB of flash |
 
 ## Open questions
 1. Is 2 MB PSRAM enough for TLS + audio buffers + web server? (Experiments 03, 10, 13)
 2. Does the tiny ceramic antenna reach Wi-Fi well enough inside the shell? (01, 15)
 3. Is the S3-Zero's LDO fine straight from a LiPo, or is a buck-boost needed? (14)
-4. Which Gemini Live model ID and voice? Check AI Studio at Experiment 03.
+4. Which Gemini Live model and voice? Google's docs recommend `gemini-4-live` (Dec 2026): confirm in 03, pick the voice in 12.
+10. Flash budget: Experiment 03 alone fills 86% of the default 1.3 MB app partition. Which partition scheme leaves room for audio, web server, OTA and clips? (06)
 5. Triple tap: speak the address, repeat last answer, random fortune, or volume?
 6. Settings page style: plain or pickle-themed?
 7. Settings PIN on or off by default?

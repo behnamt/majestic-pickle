@@ -50,9 +50,10 @@ The goal is to prove the whole chain (button → mic → Gemini Live → speaker
 
 ## 03 Gemini text chat (no soldering)
 - **Parts:** S3-Zero, Wi-Fi, a Gemini API key from Google AI Studio.
-- **Do:** connect to Wi-Fi, open the Gemini Live WebSocket over TLS, send a setup message (model, system prompt, `responseModalities: TEXT`), then send typed lines from the Serial Monitor and print the replies.
+- **Do:** connect to Wi-Fi, open the Gemini Live WebSocket over TLS, send a setup message (model, system prompt, `responseModalities: AUDIO` with `outputAudioTranscription`), then send typed lines from the Serial Monitor and print the transcript of each reply.
+- **Why audio:** Gemini Live's conversational models only answer in audio (TEXT is rejected), so the transcript stands in for a text reply. The audio is counted and dropped.
 - **Pass:** a full conversation of 10 turns without disconnect; free heap and PSRAM printed after each turn stay stable.
-- **Learn:** connection time, reply latency, memory use of TLS + JSON, which model IDs are valid today (check AI Studio first: the model name is a setting, never hard-coded).
+- **Learn:** connection time, reply latency, memory use of TLS + JSON, size and rate of the incoming audio (sizes Experiment 10's buffers), which model IDs are valid today (check AI Studio first: the model name is a setting, never hard-coded).
 - **Secrets:** Wi-Fi password and API key go in `secrets.h`, which is git-ignored. Commit a `secrets.example.h` instead.
 
 ## 04 Soldering day
@@ -89,12 +90,12 @@ The goal is to prove the whole chain (button → mic → Gemini Live → speaker
 - **Learn:** whether the two I2S ports run together cleanly; speaker-to-mic feedback when both are on the breadboard.
 
 ## 09 Talk to Gemini, text replies
-- **Do:** merge 03 + 08. While held, stream mic audio (16 kHz PCM16, base64 chunks of about 100 ms) to Gemini Live with automatic voice detection off. Button down sends `activityStart`, button up sends `activityEnd`. Reply comes back as text in Serial.
+- **Do:** merge 03 + 08. While held, stream mic audio (16 kHz PCM16, base64 chunks of about 100 ms) to Gemini Live with automatic voice detection off. Button down sends `activityStart`, button up sends `activityEnd`. The reply's transcript comes back in Serial; its audio is still dropped.
 - **Pass:** spoken questions get sensible text answers; no Wi-Fi stalls during streaming.
 - **Learn:** upload bandwidth, chunk size, how the S3 handles TLS + I2S at once (pin audio to one core, network to the other).
 
 ## 10 Full voice loop
-- **Do:** switch the response to `AUDIO`. Decode the 24 kHz PCM16 chunks into a ring buffer in PSRAM and play while it streams.
+- **Do:** stop dropping the reply audio. Decode the 24 kHz PCM16 chunks into a ring buffer in PSRAM and play while it streams.
 - **Pass:** a full spoken conversation on USB power. This is the milestone: **the pickle talks.**
 - **Learn:** buffer size needed to avoid stutter; best default voice.
 
