@@ -5,7 +5,7 @@
 #include <WiFi.h>
 
 const uint8_t LED_PIN  = 21;   // onboard WS2812 (variant sets RGB color order)
-const uint8_t BOOT_PIN = 0;    // BOOT button, LOW when pressed
+const uint8_t BUTTON_PIN = 0;  // BOOT button, LOW when pressed
 
 void led(uint8_t r, uint8_t g, uint8_t b) { rgbLedWrite(LED_PIN, r, g, b); }
 
@@ -41,7 +41,7 @@ void scanWifi() {
 
 void setup() {
   Serial.begin(115200);
-  pinMode(BOOT_PIN, INPUT_PULLUP);
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
 
   // Color check: should be red, then green, then blue.
   led(40, 0, 0); delay(400);
@@ -62,7 +62,7 @@ void loop() {
   static bool wasPressed = false;
   static uint32_t presses = 0;
 
-  bool pressed = digitalRead(BOOT_PIN) == LOW;
+  bool pressed = digitalRead(BUTTON_PIN) == LOW;
   if (pressed && !wasPressed) {
     presses++;
     Serial.printf("BOOT pressed (%lu)\n", (unsigned long)presses);
