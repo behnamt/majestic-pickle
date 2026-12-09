@@ -24,4 +24,4 @@
 - [X] BOOT button detected?
 
 ## Next
-Solder header pins on one S3-Zero (2 rows of 9, from the kit's 40-pin strip) for Experiment 02.
+[Experiment 02: Gesture lab](../02-gesture-lab/). Still no soldering: it uses the BOOT button and onboard LED.

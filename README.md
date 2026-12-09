@@ -13,6 +13,7 @@ One folder per experiment. Each has a sketch (`.ino`) and a `README.md` with wir
 
 ## Toolchain
 Arduino IDE 2 (or `arduino-cli`) with the **esp32 by Espressif Systems** board package, version 3.3.5 or newer.
+Tested with 4.0.0. That version defines its own `BOOT_PIN`, so sketches name the button `BUTTON_PIN`.
 
 | Setting (Tools menu) | Value |
 |---|---|
@@ -30,4 +31,5 @@ See [docs/experiment-plan.md](docs/experiment-plan.md) for all 15 and [docs/pin-
 
 | # | Folder | Status |
 |---|---|---|
-| 01 | [01-hello-board](01-hello-board/) | Ready to run |
+| 01 | [01-hello-board](01-hello-board/) | Passed |
+| 02 | [02-gesture-lab](02-gesture-lab/) | Ready to run |
