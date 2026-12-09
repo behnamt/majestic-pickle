@@ -1,0 +1,26 @@
+# Decisions and open questions
+
+## Decided
+| Date | Decision | Why |
+|---|---|---|
+| Dec 2026 | ESP32-S3 instead of a Raspberry Pi | Smaller, boots in ~1 s, low power, no SD card to corrupt, cheaper |
+| 5 Dec 2026 | Waveshare ESP32-S3-Zero instead of Seeed XIAO ESP32-S3 | Owned now (3-pack). Trade-offs: 2 MB PSRAM (vs 8), no LiPo charger (TP4056 added), ceramic antenna |
+| Dec 2026 | INMP441 mic + MAX98357A amp + 4 Ω 3 W cavity speaker | Digital audio both ways, loud enough on a LiPo |
+| Dec 2026 | Gemini Live API | Speech in, speech out over one stream; personality = system prompt |
+| Dec 2026 | Push-to-talk with Gemini's voice detection off | Button marks start/end of speech |
+| Dec 2026 | One button for everything | Gestures instead of more buttons |
+| Dec 2026 | Soft-latch power instead of deep sleep | Real zero-draw off |
+| Dec 2026 | Settings through a web page | Nothing to install |
+| 9 Dec 2026 | Arduino (esp32 core 3.3.5+), board "Waveshare ESP32-S3-Zero", PSRAM enabled | Simplest toolchain with official board support |
+| 9 Dec 2026 | Experiments in this git repo, one folder each | History of what worked |
+
+## Open questions
+1. Is 2 MB PSRAM enough for TLS + audio buffers + web server? (Experiments 03, 10, 13)
+2. Does the tiny ceramic antenna reach Wi-Fi well enough inside the shell? (01, 15)
+3. Is the S3-Zero's LDO fine straight from a LiPo, or is a buck-boost needed? (14)
+4. Which Gemini Live model ID and voice? Check AI Studio at Experiment 03.
+5. Triple tap: speak the address, repeat last answer, random fortune, or volume?
+6. Settings page style: plain or pickle-themed?
+7. Settings PIN on or off by default?
+8. Enclosure: 3D-printed pickle, jar or plush?
+9. Charging port: expose the TP4056's USB-C, the S3-Zero's, or both?
