@@ -17,11 +17,11 @@
 - Each BOOT press prints `BOOT pressed` and flashes the LED purple.
 
 ## Results (fill in)
-- [ ] Upload worked first try? Needed BOOT/RESET dance?
-- [ ] Colors in the right order (red, green, blue)?
-- [ ] PSRAM size reported:
-- [ ] Home Wi-Fi seen, and its RSSI:
-- [ ] BOOT button detected?
+- [X] Upload worked first try? Needed BOOT/RESET dance?
+- [X] Colors in the right order (red, green, blue)?
+- [X] PSRAM size reported: 2048 KB total, 2045 KB free
+- [X] Home Wi-Fi seen, and its RSSI: I don't want to record it in this file
+- [X] BOOT button detected?
 
 ## Next
 Solder header pins on one S3-Zero (2 rows of 9, from the kit's 40-pin strip) for Experiment 02.
