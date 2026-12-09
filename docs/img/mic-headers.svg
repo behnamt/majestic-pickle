@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="Helvetica, Arial, sans-serif">
+<title>INMP441 mic: pins in from the chip side, so the sound hole faces up</title>
+<rect width="960" height="430" fill="#fff"/>
+<text x="480.0" y="34.0" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">Which way up the mic goes</text>
+<text x="480.0" y="58.0" font-size="13" text-anchor="middle" fill="#666" font-weight="normal">The mic hears through a small hole in its board. That side faces up, away from the breadboard.</text>
+<rect x="70" y="330" width="400" height="80" fill="#f3efe6" stroke="#cfc6b3"/>
+<rect x="186" y="290.0" width="8" height="120.0" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="170.0" y="290.0" width="40.0" height="40.0" fill="#2b2b2b"/>
+<rect x="346" y="290.0" width="8" height="120.0" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="330.0" y="290.0" width="40.0" height="40.0" fill="#2b2b2b"/>
+<rect x="158.0" y="274.0" width="107.0" height="16.0" fill="#1b4fa0" stroke="#0f2f63"/>
+<rect x="275.0" y="274.0" width="107.0" height="16.0" fill="#1b4fa0" stroke="#0f2f63"/>
+<rect x="238.0" y="290.0" width="64" height="14.4" fill="#555" stroke="#333"/>
+<rect x="186" y="242.0" width="8" height="32" fill="#d9b24c" stroke="#8a6d1f"/>
+<path d="M 177 274.0 Q 185 271.0 186 259.0 L 194 259.0 Q 195 271.0 203 274.0 Z" fill="#c3c8cf" stroke="#7d838c"/>
+<rect x="346" y="242.0" width="8" height="32" fill="#d9b24c" stroke="#8a6d1f"/>
+<path d="M 337 274.0 Q 345 271.0 346 259.0 L 354 259.0 Q 355 271.0 363 274.0 Z" fill="#c3c8cf" stroke="#7d838c"/>
+<path d="M 256.0 204.0 q 4 10 0 20 q -4 10 0 20" fill="none" stroke="#1d6fd1" stroke-width="1.5"/>
+<path d="M 270.0 204.0 q 4 10 0 20 q -4 10 0 20" fill="none" stroke="#1d6fd1" stroke-width="1.5"/>
+<path d="M 284.0 204.0 q 4 10 0 20 q -4 10 0 20" fill="none" stroke="#1d6fd1" stroke-width="1.5"/>
+<line x1="270.0" y1="248.0" x2="270.0" y2="272.0" stroke="#1d6fd1" stroke-width="1.6"/>
+<polygon points="270.0,272.0 266.9,264.6 273.1,264.6" fill="#1d6fd1"/>
+<circle cx="320.0" cy="224.0" r="11" fill="#1d6fd1" stroke="#fff" stroke-width="1.5"/>
+<text x="320.0" y="228.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<line x1="270.0" y1="364.0" x2="270.0" y2="308.4" stroke="#222" stroke-width="1.4"/>
+<polygon points="270.0,308.4 272.7,314.8 267.3,314.8" fill="#222"/>
+<circle cx="270.0" cy="376.0" r="11" fill="#222" stroke="#fff" stroke-width="1.5"/>
+<text x="270.0" y="380.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<circle cx="384.0" cy="258.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="384.0" y="262.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<circle cx="480.0" cy="116.0" r="11" fill="#1d6fd1" stroke="#fff" stroke-width="1.5"/>
+<text x="480.0" y="120.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<text x="500.0" y="120.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Sound hole on top, open to the air.</text>
+<circle cx="480.0" cy="147.0" r="11" fill="#222" stroke="#fff" stroke-width="1.5"/>
+<text x="480.0" y="151.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<text x="500.0" y="151.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">The mic chip sits underneath,</text>
+<text x="500.0" y="170.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">over the hole, facing the breadboard.</text>
+<circle cx="480.0" cy="197.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="480.0" y="201.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<text x="500.0" y="201.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Pins go in from the chip side;</text>
+<text x="500.0" y="220.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">solder on the hole side, on top.</text>
+<text x="480.0" y="259.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">Six pins in two rows of three. The labels are usually</text>
+<text x="480.0" y="278.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">SCK, WS, L/R on one side and SD, VDD, GND on the</text>
+<text x="480.0" y="297.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">other: check the printing on yours. VDD and GND sit</text>
+<text x="480.0" y="316.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">side by side, so look hard for a bridge there.</text>
+</svg>

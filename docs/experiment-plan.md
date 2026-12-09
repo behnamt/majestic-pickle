@@ -10,6 +10,7 @@ The goal is to prove the whole chain (button → mic → Gemini Live → speaker
 - AITRIP MAX98357A I2S amp x3 (headers soldered)
 - DWEII 4 Ω 3 W speakers x5 (JST 1.25 plug)
 - Elegoo Fun Kit: breadboard, jumpers, tactile buttons, LEDs, resistors, capacitors, buzzers, PN2222, 1N4007, 40-pin header strip, power module
+- 2x 18650 Li-ion cells (3.7 V, 2000 mAh) in a two-cell holder: bench battery through the power module ([power.md](power.md))
 
 **Still needed later:** soldering iron and solder (Experiment 04), LiPo cell, TP4056 USB-C charger (ordered), MOSFETs and Schottky diodes for the power latch (Experiment 14), slide switch, final button.
 
@@ -63,11 +64,11 @@ The goal is to prove the whole chain (button → mic → Gemini Live → speaker
 - **Tip:** don't solder headers to all three boards. Keep one bare for the final build, where wires are soldered directly.
 
 ## 05 First sound
-- **Parts:** S3-Zero, MAX98357A, one speaker, breadboard. Wiring in [pin-map.md](pin-map.md).
+- **Parts:** S3-Zero, MAX98357A, one speaker, breadboard, battery power set up as in [power.md](power.md). Wiring in [pin-map.md](pin-map.md).
 - **Do:** generate a 440 Hz sine and a short rising "chime" in code, play at 24 kHz, 16-bit mono through I2S.
 - **Pass:** clean tone, no clicks between notes, no reset at full volume.
-- **Experiments within:** GAIN pin open (9 dB) vs GND (12 dB) vs VIN (6 dB); amp VIN from 5V vs 3V3; add the 100 µF cap across amp VIN/GND and listen for the difference.
-- **Learn:** comfortable max volume; whether loud peaks brown out the board on USB.
+- **Experiments within:** GAIN pin open (9 dB) vs GND (12 dB) vs VIN (6 dB); amp VIN from the 5 V rail vs 3V3; add the 100 µF cap across amp VIN/GND and listen for the difference.
+- **Learn:** comfortable max volume; whether loud peaks brown out the board, at the desk and on battery (the power module gives about 700 mA).
 
 ## 06 Clips from flash
 - **Parts:** same as 05.

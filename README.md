@@ -9,7 +9,8 @@ One folder per experiment. Each has a sketch (`.ino`) and a `README.md` with wir
 - JESSINIE INMP441 I2S mic x3
 - AITRIP MAX98357A I2S amp x3 (headers pre-soldered)
 - DWEII 4 ohm 3 W speakers x5 (JST 1.25 plug)
-- Elegoo Fun Kit: breadboard, jumpers, buttons, LEDs, resistors, caps, buzzers, 40-pin header strip
+- Elegoo Fun Kit: breadboard, jumpers, buttons, LEDs, resistors, caps, buzzers, 1N4007 diodes, 40-pin header strip, power module
+- 2x 18650 Li-ion cells (3.7 V, 2000 mAh) in a two-cell holder: bench battery ([docs/power.md](docs/power.md))
 
 ## Toolchain
 Arduino IDE 2 (or `arduino-cli`) with the **esp32 by Espressif Systems** board package, version 3.3.5 or newer.

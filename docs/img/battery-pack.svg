@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Helvetica, Arial, sans-serif">
+<title>The battery pack: two 18650 cells in series, about 7.4 V, into the power module</title>
+<rect width="960" height="640" fill="#fff"/>
+<text x="480.0" y="34.0" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">The battery pack</text>
+<text x="480.0" y="58.0" font-size="13" text-anchor="middle" fill="#666" font-weight="normal">Two 18650 cells in series make about 7.4 V. The power module turns that into a steady 5 V.</text>
+<rect x="70" y="142" width="180" height="262" rx="8" fill="#2b2b2b"/>
+<rect x="89.0" y="168.0" width="58.0" height="210.0" rx="5" fill="#2f6fb3" stroke="#1d4a7a"/>
+<rect x="106.4" y="162.0" width="23.2" height="6" rx="1.5" fill="#c9ccd1" stroke="#8a8f96"/>
+<text x="118.0" y="190.0" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">+</text>
+<text x="118.0" y="368.0" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">−</text>
+<text x="118.0" y="278.0" font-size="13" text-anchor="middle" fill="#dbe8f6" font-weight="normal">3.7 V</text>
+<rect x="173.0" y="168.0" width="58.0" height="210.0" rx="5" fill="#2f6fb3" stroke="#1d4a7a"/>
+<rect x="190.4" y="378.0" width="23.2" height="6" rx="1.5" fill="#c9ccd1" stroke="#8a8f96"/>
+<text x="202.0" y="368.0" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">+</text>
+<text x="202.0" y="190.0" font-size="18" text-anchor="middle" fill="#fff" font-weight="bold">−</text>
+<text x="202.0" y="278.0" font-size="13" text-anchor="middle" fill="#dbe8f6" font-weight="normal">3.7 V</text>
+<rect x="97.7" y="158.0" width="40.6" height="4" fill="#c9ccd1" stroke="#8a8f96"/>
+<polyline points="118.0,380.0 109.0,381.5 127.0,384.5 109.0,387.5 127.0,390.5 109.0,393.5 127.0,396.5 118.0,398.0" fill="none" stroke="#8a8f96" stroke-width="2.2"/>
+<polyline points="202.0,148.0 193.0,149.5 211.0,152.5 193.0,155.5 211.0,158.5 193.0,161.5 211.0,164.5 202.0,166.0" fill="none" stroke="#8a8f96" stroke-width="2.2"/>
+<rect x="181.7" y="384.0" width="40.6" height="4" fill="#c9ccd1" stroke="#8a8f96"/>
+<line x1="118.0" y1="399.0" x2="202.0" y2="399.0" stroke="#c9ccd1" stroke-width="3"/>
+<text x="160.0" y="424.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">joined inside the holder</text>
+<path d="M 118.0 160.0 L 118.0 120.0 Q 118.0 112.0 126.0 112.0 L 298.0 112.0" fill="none" stroke="#d62828" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 202.0 148.0 L 202.0 136.0 Q 202.0 128.0 210.0 128.0 L 298.0 128.0" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="304.0" y="116.0" font-size="12" text-anchor="start" fill="#d62828" font-weight="bold">red: +</text>
+<text x="304.0" y="132.0" font-size="12" text-anchor="start" fill="#222" font-weight="bold">black: −</text>
+<circle cx="52.0" cy="188.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="52.0" y="192.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<circle cx="380.0" cy="120.0" r="11" fill="#1d6fd1" stroke="#fff" stroke-width="1.5"/>
+<text x="380.0" y="124.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<circle cx="300.0" cy="184.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="300.0" y="188.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<text x="320.0" y="188.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Flat end (−) against the spring.</text>
+<text x="320.0" y="207.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Follow the + and − marks moulded</text>
+<text x="320.0" y="226.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">into the holder: the two cells point</text>
+<text x="320.0" y="245.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">opposite ways.</text>
+<circle cx="300.0" cy="274.0" r="11" fill="#1d6fd1" stroke="#fff" stroke-width="1.5"/>
+<text x="300.0" y="278.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<text x="320.0" y="278.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Meter on DC volts, red probe on the</text>
+<text x="320.0" y="297.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">red wire, black on black:</text>
+<text x="320.0" y="320.0" font-size="13" text-anchor="start" fill="#16a05a" font-weight="bold">7.0 to 8.4 V: series. Good.</text>
+<text x="320.0" y="339.0" font-size="13" text-anchor="start" fill="#d62828" font-weight="normal">About 3.7 to 4.2 V: parallel. The</text>
+<text x="320.0" y="358.0" font-size="13" text-anchor="start" fill="#d62828" font-weight="normal">module can’t use it: stop here.</text>
+<circle cx="300.0" cy="387.0" r="11" fill="#d62828" stroke="#fff" stroke-width="1.5"/>
+<text x="300.0" y="391.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<text x="320.0" y="391.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">The two wires must never touch:</text>
+<text x="320.0" y="410.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">an 18650 can push over 10 A into</text>
+<text x="320.0" y="429.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">a short. Load the cells last.</text>
+<text x="610.0" y="120.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Into the module’s round socket</text>
+<rect x="610.0" y="151.0" width="34.0" height="18.0" rx="2" fill="#c9ccd1" stroke="#8a8f96"/>
+<rect x="644.0" y="146.0" width="46.0" height="28.0" rx="5" fill="#2b2b2b"/>
+<rect x="690.0" y="155.0" width="22.0" height="10.0" rx="3" fill="#2b2b2b"/>
+<text x="730.0" y="156.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">5.5 × 2.1 mm plug</text>
+<text x="730.0" y="174.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">centre positive:</text>
+<text x="848.0" y="175.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">−</text>
+<line x1="855" y1="169" x2="872" y2="169" stroke="#222" stroke-width="2"/>
+<path d="M 888 156 A 13 13 0 1 0 888 182" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="884" cy="169" r="4" fill="#222"/>
+<line x1="884" y1="169" x2="908" y2="169" stroke="#222" stroke-width="2"/>
+<text x="918.0" y="175.0" font-size="18" text-anchor="middle" fill="#222" font-weight="bold">+</text>
+<text x="610.0" y="222.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold">A. Your holder ends in a round plug</text>
+<text x="610.0" y="242.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Plug it in. Done.</text>
+<text x="610.0" y="275.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold">B. Bare red and black wires</text>
+<rect x="610.0" y="301.8" width="27.2" height="14.4" rx="2" fill="#c9ccd1" stroke="#8a8f96"/>
+<rect x="637.2" y="297.8" width="36.8" height="22.4" rx="5" fill="#2b2b2b"/>
+<rect x="674" y="294" width="40" height="30" rx="3" fill="#2f9e5a" stroke="#1d6b3c"/>
+<circle cx="685" cy="309" r="6" fill="#c9ccd1" stroke="#8a8f96"/><line x1="681" y1="309" x2="689" y2="309" stroke="#8a8f96" stroke-width="1.5"/>
+<text x="685.0" y="289.0" font-size="13" text-anchor="middle" fill="#d62828" font-weight="bold">+</text>
+<path d="M 685.0 324.0 L 685.0 335.0 Q 685.0 343.0 693.0 343.0 L 744.0 343.0" fill="none" stroke="#d62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="703" cy="309" r="6" fill="#c9ccd1" stroke="#8a8f96"/><line x1="699" y1="309" x2="707" y2="309" stroke="#8a8f96" stroke-width="1.5"/>
+<text x="703.0" y="289.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">−</text>
+<path d="M 703.0 324.0 L 703.0 343.0 Q 703.0 351.0 711.0 351.0 L 744.0 351.0" fill="none" stroke="#222" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="758.0" y="305.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">A screw-terminal plug: red</text>
+<text x="758.0" y="324.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">under +, black under −.</text>
+<text x="758.0" y="343.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Tighten, then tug.</text>
+<text x="610.0" y="384.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold">C. Or solder one on</text>
+<text x="610.0" y="404.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">A 9 V battery clip that ends in a round plug</text>
+<text x="610.0" y="423.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">works: cut the clip off, join red to red and</text>
+<text x="610.0" y="442.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">black to black. Cells out of the holder first;</text>
+<text x="610.0" y="461.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">tape each joint on its own.</text>
+<text x="610.0" y="494.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">First time, check the plug: red probe inside the</text>
+<text x="610.0" y="513.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">hole, black on the outside metal. A minus sign</text>
+<text x="610.0" y="532.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">means red and black are swapped.</text>
+<text x="40.0" y="586.0" font-size="13" text-anchor="start" fill="#d62828" font-weight="normal">Charge the cells only in a Li-ion (4.2 V) charger. Recharge when the pack reads 7.0 V (3.5 V a cell);</text>
+<text x="40.0" y="605.0" font-size="13" text-anchor="start" fill="#d62828" font-weight="normal">never let it fall below 6.0 V. Nothing on the breadboard switches off by itself, so switch the module off when you stop.</text>
+</svg>

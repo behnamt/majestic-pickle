@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="Helvetica, Arial, sans-serif">
+<title>Header pins: the long end goes into the breadboard, the short end through the board</title>
+<rect width="960" height="470" fill="#fff"/>
+<text x="480.0" y="34.0" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">Header pins</text>
+<text x="480.0" y="58.0" font-size="13" text-anchor="middle" fill="#666" font-weight="normal">A strip of metal pins held by black plastic. The two ends are different lengths.</text>
+<rect x="104.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="104.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="140.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="140.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="176.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="176.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="212.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="212.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="248.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="248.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="284.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="284.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="320.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="320.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="356.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="356.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="392.5" y="101" width="7" height="34" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="392.5" y="159" width="7" height="78" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="90" y="135" width="324" height="24" rx="3" fill="#2b2b2b"/>
+<line x1="126" y1="138" x2="126" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="162" y1="138" x2="162" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="198" y1="138" x2="198" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="234" y1="138" x2="234" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="270" y1="138" x2="270" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="306" y1="138" x2="306" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="342" y1="138" x2="342" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="378" y1="138" x2="378" y2="156" stroke="#555" stroke-width="1"/>
+<line x1="564.0" y1="115.0" x2="452.0" y2="115.0" stroke="#222" stroke-width="1.6"/>
+<polygon points="452.0,115.0 460.3,111.5 460.3,118.5" fill="#222"/>
+<text x="572.0" y="119.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">short end: goes up through the S3-Zero, soldered on top</text>
+<line x1="564.0" y1="147.0" x2="452.0" y2="147.0" stroke="#222" stroke-width="1.6"/>
+<polygon points="452.0,147.0 460.3,143.5 460.3,150.5" fill="#222"/>
+<text x="572.0" y="151.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">plastic: the board rests on it</text>
+<line x1="564.0" y1="205.0" x2="452.0" y2="205.0" stroke="#222" stroke-width="1.6"/>
+<polygon points="452.0,205.0 460.3,201.5 460.3,208.5" fill="#222"/>
+<text x="572.0" y="209.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">long end: goes down into the breadboard</text>
+<text x="252.0" y="263.0" font-size="12" text-anchor="middle" fill="#666" font-weight="normal">Side view of a 9-pin strip</text>
+<text x="90.0" y="324.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold">The 40-pin strip from above: snap it at the red lines</text>
+<rect x="91" y="341" width="169" height="18" rx="2" fill="#2b2b2b"/>
+<rect x="96.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="115.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="134.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="153.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="172.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="191.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="210.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="229.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="248.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<text x="175.5" y="378.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">board 1, left row</text>
+<line x1="261" y1="334" x2="261" y2="364" stroke="#d62828" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="262" y="341" width="169" height="18" rx="2" fill="#2b2b2b"/>
+<rect x="267.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="286.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="305.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="324.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="343.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="362.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="381.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="400.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="419.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<text x="346.5" y="378.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">board 1, right row</text>
+<line x1="432" y1="334" x2="432" y2="364" stroke="#d62828" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="433" y="341" width="169" height="18" rx="2" fill="#2b2b2b"/>
+<rect x="438.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="457.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="476.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="495.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="514.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="533.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="552.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="571.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="590.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<text x="517.5" y="378.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">board 2 (optional)</text>
+<line x1="603" y1="334" x2="603" y2="364" stroke="#d62828" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="604" y="341" width="169" height="18" rx="2" fill="#2b2b2b"/>
+<rect x="609.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="628.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="647.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="666.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="685.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="704.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="723.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="742.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="761.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<text x="688.5" y="378.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">board 2 (optional)</text>
+<line x1="774" y1="334" x2="774" y2="364" stroke="#d62828" stroke-width="2" stroke-dasharray="3 2"/>
+<rect x="775" y="341" width="74" height="18" rx="2" fill="#2b2b2b"/>
+<rect x="780.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="799.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="818.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<rect x="837.5" y="347" width="6" height="6" fill="#d9b24c"/>
+<text x="812.0" y="378.0" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">spare</text>
+<text x="90.0" y="408.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">To snap: grip the pins on each side of the gap with two pliers (or pliers and fingers) and bend.</text>
+<text x="90.0" y="427.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">It breaks cleanly between pins. Count twice, snap once.</text>
+</svg>

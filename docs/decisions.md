@@ -16,6 +16,7 @@
 | 9 Dec 2026 | Ask Gemini Live for AUDIO and read text from `outputAudioTranscription` | Conversational Live models are audio-only; TEXT is rejected |
 | 9 Dec 2026 | Own small WebSocket client (`WsClient.h`) instead of the arduinoWebSockets library | The library drops close reasons, which carry Gemini's error messages |
 | 9 Dec 2026 | TLS checked against the core's built-in CA bundle | Nothing pinned to expire; costs about 70 KB of flash |
+| 9 Dec 2026 | Bench power: 2x 18650 in series → Elegoo power module at the far end of the breadboard → 5 V rail; S3-Zero 5V fed through a 1N4007 | Parts on hand. The diode stops USB and battery feeding each other, so uploads need no rewiring ([power.md](power.md)) |
 
 ## Open questions
 1. Is 2 MB PSRAM enough for TLS + audio buffers + web server? (Experiments 03, 10, 13) So far: after 10 turns in 03, 230 KB heap (lowest 216 KB) and 1973 KB PSRAM still free.
@@ -28,3 +29,4 @@
 7. Settings PIN on or off by default?
 8. Enclosure: 3D-printed pickle, jar or plush?
 9. Charging port: expose the TP4056's USB-C, the S3-Zero's, or both?
+11. Final cell: one of the 18650s (2000 mAh, owned, works with the TP4056) instead of a LiPo? It's bigger: 18 × 65 mm. (14, 15)

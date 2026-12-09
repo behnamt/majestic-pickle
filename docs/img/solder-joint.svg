@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Helvetica, Arial, sans-serif">
+<title>How to solder one joint, and what good and bad joints look like</title>
+<rect width="960" height="640" fill="#fff"/>
+<text x="480.0" y="34.0" font-size="20" text-anchor="middle" fill="#222" font-weight="bold">Soldering one joint</text>
+<text x="480.0" y="58.0" font-size="13" text-anchor="middle" fill="#666" font-weight="normal">Heat the pad and the pin, then let the solder flow into the joint. About 3 seconds in all.</text>
+<rect x="170" y="230" width="380" height="24" fill="#1f3b2d" stroke="#0f2219"/>
+<rect x="330" y="225" width="60" height="5" fill="#c98a3a"/>
+<rect x="326" y="254" width="68" height="30" fill="#2b2b2b"/>
+<rect x="354" y="168" width="12" height="150" fill="#d9b24c" stroke="#8a6d1f"/>
+<path d="M 332 225 Q 350 220 354 190 L 366 190 Q 370 220 388 225 Z" fill="#c3c8cf" stroke="#7d838c"/>
+<line x1="190" y1="95" x2="326" y2="200" stroke="#80868e" stroke-width="22" stroke-linecap="round"/>
+<line x1="320" y1="194" x2="347" y2="221" stroke="#5b6168" stroke-width="9" stroke-linecap="round"/>
+<text x="205.0" y="80.0" font-size="13" text-anchor="middle" fill="#666" font-weight="normal">iron</text>
+<line x1="540" y1="110" x2="374" y2="216" stroke="#c3c8cf" stroke-width="7" stroke-linecap="round"/>
+<text x="548.0" y="104.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">solder</text>
+<text x="396.0" y="248.0" font-size="12" text-anchor="start" fill="#f2f2f2" font-weight="normal">pad</text>
+<text x="372.0" y="180.0" font-size="12" text-anchor="start" fill="#666" font-weight="normal">pin</text>
+<circle cx="298.0" cy="224.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="298.0" y="228.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<circle cx="412.0" cy="190.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="412.0" y="194.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<circle cx="406.0" cy="222.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="406.0" y="226.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<circle cx="615.0" cy="106.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="615.0" y="110.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<text x="635.0" y="110.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Touch the tip to the pad AND the pin</text>
+<text x="635.0" y="129.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">together. Count to one.</text>
+<circle cx="615.0" cy="158.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="615.0" y="162.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<text x="635.0" y="162.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Feed solder into the joint from the</text>
+<text x="635.0" y="181.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">other side, not onto the tip. It melts</text>
+<text x="635.0" y="200.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">and flows around the pin: about 1 s.</text>
+<circle cx="615.0" cy="229.0" r="11" fill="#e07a00" stroke="#fff" stroke-width="1.5"/>
+<text x="615.0" y="233.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<text x="635.0" y="233.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">Take the solder away first, then the</text>
+<text x="635.0" y="252.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">iron. Keep still for 2 s while it sets.</text>
+<text x="615.0" y="291.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">Wipe the tip on the sponge every few joints</text>
+<text x="615.0" y="310.0" font-size="13" text-anchor="start" fill="#666" font-weight="normal">and keep a little fresh solder on it.</text>
+<text x="40.0" y="360.0" font-size="16" text-anchor="start" fill="#222" font-weight="bold">What joints look like, and the fix</text>
+<rect x="40" y="430" width="150" height="12" fill="#1f3b2d" stroke="#0f2219"/>
+<rect x="112.0" y="388" width="6" height="70" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="101.0" y="427" width="28" height="4" fill="#c98a3a"/>
+<path d="M 100.0 430 Q 110.0 425 112.0 400 L 118.0 400 Q 120.0 425 130.0 430 Z" fill="#c3c8cf" stroke="#7d838c"/>
+<path d="M 106.0 425 Q 110.0 420 111.0 410" fill="none" stroke="#fff" stroke-width="1.5"/>
+<text x="115.0" y="485.0" font-size="14" text-anchor="middle" fill="#16a05a" font-weight="bold">Good</text>
+<text x="115.0" y="505.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Shiny cone, pad covered,</text>
+<text x="115.0" y="522.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">pin outline visible.</text>
+<text x="115.0" y="539.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Move on.</text>
+<rect x="222" y="430" width="150" height="12" fill="#1f3b2d" stroke="#0f2219"/>
+<rect x="294.0" y="388" width="6" height="70" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="283.0" y="427" width="28" height="4" fill="#c98a3a"/>
+<circle cx="297.0" cy="410" r="12" fill="#c3c8cf" stroke="#7d838c"/>
+<text x="319.0" y="428.0" font-size="10" text-anchor="start" fill="#d62828" font-weight="normal">gap</text>
+<text x="297.0" y="485.0" font-size="14" text-anchor="middle" fill="#d62828" font-weight="bold">Ball</text>
+<text x="297.0" y="505.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Pad wasn’t hot. Heat pad</text>
+<text x="297.0" y="522.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">and pin together, add a</text>
+<text x="297.0" y="539.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">little solder.</text>
+<rect x="404" y="430" width="150" height="12" fill="#1f3b2d" stroke="#0f2219"/>
+<rect x="476.0" y="388" width="6" height="70" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="465.0" y="427" width="28" height="4" fill="#c98a3a"/>
+<path d="M 463.0 430 L 466.0 420 L 470.0 423 L 472.0 410 L 476.0 412 L 477.0 402 L 482.0 404 L 485.0 414 L 489.0 412 L 492.0 422 L 495.0 430 Z" fill="#9b9ea3" stroke="#6b6e73"/>
+<text x="479.0" y="485.0" font-size="14" text-anchor="middle" fill="#d62828" font-weight="bold">Cold</text>
+<text x="479.0" y="505.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Dull and grainy. Reheat</text>
+<text x="479.0" y="522.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">until it flows; flux</text>
+<text x="479.0" y="539.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">helps.</text>
+<rect x="586" y="430" width="150" height="12" fill="#1f3b2d" stroke="#0f2219"/>
+<rect x="636.0" y="388" width="6" height="70" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="625.0" y="427" width="28" height="4" fill="#c98a3a"/>
+<rect x="680.0" y="388" width="6" height="70" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="669.0" y="427" width="28" height="4" fill="#c98a3a"/>
+<path d="M 624.0 430 Q 631.0 404 639.0 404 Q 661.0 414 683.0 404 Q 691.0 404 698.0 430 Z" fill="#c3c8cf" stroke="#7d838c"/>
+<text x="661.0" y="485.0" font-size="14" text-anchor="middle" fill="#d62828" font-weight="bold">Bridge</text>
+<text x="661.0" y="505.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Joins two pins. Drag the</text>
+<text x="661.0" y="522.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">clean tip between them,</text>
+<text x="661.0" y="539.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">or use wick.</text>
+<rect x="768" y="430" width="150" height="12" fill="#1f3b2d" stroke="#0f2219"/>
+<rect x="840.0" y="388" width="6" height="70" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="829.0" y="427" width="28" height="4" fill="#c98a3a"/>
+<path d="M 833.0 430 Q 839.0 428 840.0 424 L 846.0 424 Q 847.0 428 853.0 430 Z" fill="#c3c8cf" stroke="#7d838c"/>
+<text x="843.0" y="485.0" font-size="14" text-anchor="middle" fill="#d62828" font-weight="bold">Too little</text>
+<text x="843.0" y="505.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Pad not covered.</text>
+<text x="843.0" y="522.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">Add a bit more solder.</text>
+</svg>
