@@ -58,8 +58,8 @@ The goal is to prove the whole chain (button → mic → Gemini Live → speaker
 
 ## 04 Soldering day
 - **Parts:** two S3-Zeros (one spare), one or two INMP441s, the kit's 40-pin strip, soldering iron.
-- **Do:** cut two 9-pin strips per S3-Zero. Push them into the breadboard, sit the board on top, solder (the breadboard keeps them straight). Same for the mic's 6 pins.
-- **Check:** look for bridges with a magnifier; re-run Experiment 01 on the soldered board.
+- **Do:** cut two 9-pin strips per S3-Zero. Push them into the breadboard (columns c and g: the rows are 0.6 in apart), sit the board on top, solder (the breadboard keeps them straight). Same for the mic's 6 pins.
+- **Check:** look for bridges with a magnifier, then run the `04-soldering-day` sketch: a bridge test finds shorts by itself, and a touch test with one GND wire proves every GPIO, GND and 3V3 joint.
 - **Tip:** don't solder headers to all three boards. Keep one bare for the final build, where wires are soldered directly.
 
 ## 05 First sound

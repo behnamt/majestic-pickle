@@ -18,10 +18,10 @@
 | 9 Dec 2026 | TLS checked against the core's built-in CA bundle | Nothing pinned to expire; costs about 70 KB of flash |
 
 ## Open questions
-1. Is 2 MB PSRAM enough for TLS + audio buffers + web server? (Experiments 03, 10, 13)
+1. Is 2 MB PSRAM enough for TLS + audio buffers + web server? (Experiments 03, 10, 13) So far: after 10 turns in 03, 230 KB heap (lowest 216 KB) and 1973 KB PSRAM still free.
 2. Does the tiny ceramic antenna reach Wi-Fi well enough inside the shell? (01, 15)
 3. Is the S3-Zero's LDO fine straight from a LiPo, or is a buck-boost needed? (14)
-4. Which Gemini Live model and voice? Google's docs recommend `gemini-4-live` (Dec 2026): confirm in 03, pick the voice in 12.
+4. Which Gemini Live voice? The model is settled for now: `gemini-4-live` worked in 03, with first words in 450-550 ms. Pick the voice in 12.
 10. Flash budget: Experiment 03 alone fills 86% of the default 1.3 MB app partition. Which partition scheme leaves room for audio, web server, OTA and clips? (06)
 5. Triple tap: speak the address, repeat last answer, random fortune, or volume?
 6. Settings page style: plain or pickle-themed?
