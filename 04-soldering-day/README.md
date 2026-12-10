@@ -157,10 +157,10 @@ Only do this once the first board passes. Keep the third board bare for the fina
 | No port appears, or upload fails | Try the BOOT/RESET routine from Experiment 01. If it worked before soldering, look for a bridge near 5V and GND |
 
 ## Results (fill in)
-- [ ] Bridge test clean?
-- [ ] Touch test: all 15 GPIOs and 3V3 answered?
-- [ ] Joints you had to redo:
-- [ ] Mics soldered:
+- [x] Bridge test clean?
+- [x] Touch test: all 15 GPIOs and 3V3 answered?
+- [x] Joints you had to redo:none
+- [x] Mics soldered:
 - [ ] Second S3-Zero soldered?
 
 ## Next
