@@ -38,4 +38,4 @@ See [docs/experiment-plan.md](docs/experiment-plan.md) for all 15 and [docs/pin-
 | 02 | [02-gesture-lab](02-gesture-lab/) | Passed |
 | 03 | [03-gemini-text-chat](03-gemini-text-chat/) | Passed |
 | 04 | [04-soldering-day](04-soldering-day/) | Passed |
-| 05 | [05-first-sound](05-first-sound/) | Ready to run |
+| 05 | [05-first-sound](05-first-sound/) | Passed |

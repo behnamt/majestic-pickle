@@ -16,6 +16,10 @@ The amp can be destroyed by power the wrong way round. Mark the inner left rail 
 ## Wiring
 Switch the module **off** and unplug USB first.
 
+![Experiment 05 breadboard layout: S3-Zero at rows 1 to 9, amp at rows 15 to 21, capacitor and power on the lower rails, speaker above](wiring.png)
+
+The drawing has row 1 on the left, so the left rails are at the bottom (blue = inner = +5 V, red = outer = GND). It is drawn on a half-size board with stand-ins: two blocks for the S3-Zero, and the power module right after row 23 instead of at row 63. Leave the module's right jumper **OFF**, whatever the picture shows. To redraw it, pass [wiring.json](wiring.json) to fritzing-render.
+
 1. Push the amp's 7 pins into column **h**, rows **15 to 21**. Its pins now each have their own row, with holes free in f, g, i and j.
 2. Go by the names printed on the amp, not by position:
 
@@ -85,13 +89,13 @@ Change one thing at a time, with the module off while you rewire.
 | The board restarts on loud notes | The 700 mA module or the pack is at its limit: recharge, or stay a volume step lower |
 
 ## Results (fill in)
-- [ ] Chime and tone clean, no clicks between notes?
-- [ ] Loudest comfortable volume step:
-- [ ] Full volume at the desk: any restart or distortion?
-- [ ] Full volume on battery: any restart or distortion?
-- [ ] GAIN setting you preferred:
-- [ ] 3.3 V vs 5 V on VIN:
-- [ ] With and without the capacitor:
+- [x] Chime and tone clean, no clicks between notes?
+- [x] Loudest comfortable volume step:
+- [x] Full volume at the desk: any restart or distortion? no sound without battery
+- [x] Full volume on battery: any restart or distortion?no distortion
+- [x] GAIN setting you preferred:4
+- [-] 3.3 V vs 5 V on VIN: just 5v
+- [x] With and without the capacitor: no sound without capacitor
 
 ## Next
 Experiment 06: voice clips played from flash. Same wiring.
