@@ -42,6 +42,7 @@ New to breadboards? [Experiment 04](../04-soldering-day/README.md) starts with h
 Step by step, with figures: [power.md](power.md).
 - Two 18650 cells in series (7.4 V) plug into the Elegoo power module at the far end of the breadboard (highest row numbers).
 - Module jumpers: left on 5V, right OFF. Left + rail = 5 V (amp, and the S3-Zero through the diode); right + rail = 3V3 from the S3-Zero (mic); both − rails = GND.
+- "+" and "−" here mean what the rail really carries. On the Elegoo module the left + is the **inner**, blue-striped rail and the left − is the outer, red-striped one.
 - At the row-1 end: GND wire a2 to the left − rail, 1N4007 from the left + rail to a1 (stripe toward a1), 3V3 wire b3 to the right + rail.
 - About 700 mA in all from the module.
 

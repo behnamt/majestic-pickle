@@ -74,8 +74,9 @@ class Svg:
 
 class Breadboard:
     # Column positions in hole pitches. The 0.3 in channel sits between e and f.
+    # This board has + left of − on both sides (not mirrored).
     COLS = {'L+': 0, 'L-': 1, 'a': 3, 'b': 4, 'c': 5, 'd': 6, 'e': 7,
-            'f': 10, 'g': 11, 'h': 12, 'i': 13, 'j': 14, 'R-': 16, 'R+': 17}
+            'f': 10, 'g': 11, 'h': 12, 'i': 13, 'j': 14, 'R+': 16, 'R-': 17}
 
     def __init__(self, ox, oy, pitch=24, rows=12, first=1):
         self.ox, self.oy, self.p, self.rows, self.first = ox, oy, pitch, rows, first
@@ -93,7 +94,7 @@ class Breadboard:
         return self.x('L+') - 0.8 * self.p
 
     def right(self):
-        return self.x('R+') + 0.8 * self.p
+        return self.x('R-') + 0.8 * self.p
 
     def top(self):
         return self.y(self.first) - 1.2 * self.p
@@ -754,17 +755,18 @@ def power_setup():
     far.draw(s, numbers='both', letters=False, signs=False, body=False)
 
     # The power module over the far end, hanging past it
-    mx1, mx2 = far.x('L+') - 0.55 * p, far.x('R+') + 0.55 * p
+    mx1, mx2 = far.x('L+') - 0.55 * p, far.x('R-') + 0.55 * p
     my1, my2 = far.y(55) - 0.5 * p, fy2 + 1.3 * p
     s.add(f'<rect x="{mx1:.1f}" y="{my1:.1f}" width="{mx2 - mx1:.1f}" height="{my2 - my1:.1f}" rx="5" fill="{MODULE}" '
           f'stroke="{MODULE_EDGE}"/>')
     for col in ('L+', 'L-', 'R-', 'R+'):
-        sign = '+' if col.endswith('+') else '−'
+        # Elegoo MB V2: outer pins are −, inner pins are +, whatever the stripes say.
+        sign = '+' if col in ('L-', 'R+') else '−'
         for r in (61, 62):
             px, py = far.x(col), far.y(r)
             s.add(f'<rect x="{px - 4:.1f}" y="{py - 4:.1f}" width="8" height="8" fill="{PIN}" stroke="{PIN_EDGE}"/>')
         s.text(far.x(col), far.y(60) + 4, sign, 15, 'middle', '#ff8a8a' if sign == '+' else '#8fc1ff', 'bold')
-    s.text((mx1 + mx2) / 2, far.y(56) + 5, 'power module (MB102)', 14, 'middle', '#fff', 'bold')
+    s.text((mx1 + mx2) / 2, far.y(56) + 5, 'power module (Elegoo MB V2)', 14, 'middle', '#fff', 'bold')
     # Jumpers: left on 5V, right off
     for side, jx in (('L', far.x('b')), ('R', far.x('i'))):
         ys = [far.y(57.6) + k * 0.62 * p for k in range(3)]
@@ -807,8 +809,8 @@ def power_setup():
 
     # The S3-Zero end: diode, GND wire, 3V3 wire
     near.s3_zero(s)
-    _diode(s, near.hole('L+', 1), near.hole('a', 1), p)
-    _route(s, [near.hole('a', 2), near.hole('L-', 2)], INK, 3.5)
+    _diode(s, near.hole('L-', 1), near.hole('a', 1), p)
+    _route(s, [near.hole('a', 2), near.hole('L+', 2)], INK, 3.5)
     _route(s, [near.hole('b', 3), (near.x('b'), near.y(10.5)), (near.x('R+'), near.y(10.5)), near.hole('R+', 11)],
            ORANGE, 3.5)
 
@@ -830,19 +832,19 @@ def power_setup():
     s.badge(near.right() + 0.3 * p, gy, 5, GREY)
     s.badge(near.x('L-') - 1.6 * p + 4, near.y(2.6), 6, INK)
     s.badge(near.x('L+') - 1.5 * p, near.y(1) - 0.2 * p, 7, RED)
-    s.badge(near.x('R+') + 1.1 * p, near.y(11), 8, ORANGE)
+    s.badge(near.x('R-') + 1.1 * p, near.y(11), 8, ORANGE)
 
     x, y = 545, 132
     y = s.numbered(x, y, 1, ['Battery pack into the module’s round socket.'], INK) + 12
-    y = s.numbered(x, y, 2, ['Power module at the far end, its + pins on the', 'red lines. It covers the last rows: leave them',
-                             'empty. Switch it off while you wire.'], INK) + 12
-    y = s.numbered(x, y, 3, ['Left jumper on 5V: the left + rail becomes 5 V,', 'for the amp and the S3-Zero.'], RED) + 12
+    y = s.numbered(x, y, 2, ['Power module at the far end. Its outer pin is −', 'and inner pin is +. Covers the last rows: leave',
+                             'them empty. Switch it off while you wire.'], INK) + 12
+    y = s.numbered(x, y, 3, ['Left jumper on 5V: the left inner rail (the module\'s', '+) becomes 5 V, for the amp and the S3-Zero.'], RED) + 12
     y = s.numbered(x, y, 4, ['Right jumper OFF. The right + rail is for the', 'S3-Zero’s 3.3 V, so the module must stay off it.'],
                    PURPLE) + 12
     y = s.numbered(x, y, 5, ['Rails with a gap in the middle? Bridge each of', 'the four with a short wire, or the S3-Zero end',
                              'gets no power.'], GREY) + 12
-    y = s.numbered(x, y, 6, ['GND: a2 to the left − rail. The module joins', 'both − rails, so both are ground.'], INK) + 12
-    y = s.numbered(x, y, 7, ['Diode: left + rail to a1 (the 5V row), stripe', 'toward a1. The S3-Zero runs from the battery,',
+    y = s.numbered(x, y, 6, ['GND: a2 to the left outer rail (the module\'s −).', 'Both outer rails are linked by the module: ground.'], INK) + 12
+    y = s.numbered(x, y, 7, ['Diode: left inner rail (module\'s +) to a1 (5V), stripe', 'toward a1. The S3-Zero runs from the battery,',
                              'and the battery and USB can’t feed each other.'], RED) + 12
     y = s.numbered(x, y, 8, ['3V3: b3 to the right + rail, for the mic later.'], ORANGE) + 12
     s.lines(x, y + 10, ['With the diode in, USB can stay plugged in or not:', 'no rewiring between desk and battery.'],

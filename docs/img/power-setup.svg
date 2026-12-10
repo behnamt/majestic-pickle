@@ -7,8 +7,8 @@
 <rect x="245.6" y="112.8" width="37.8" height="272.6" fill="#e4ddcc"/>
 <line x1="86.0" y1="114.8" x2="86.0" y2="383.4" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
 <line x1="107.0" y1="114.8" x2="107.0" y2="383.4" stroke="#1d6fd1" stroke-width="1.5" opacity="0.5"/>
-<line x1="422.0" y1="114.8" x2="422.0" y2="383.4" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
 <line x1="443.0" y1="114.8" x2="443.0" y2="383.4" stroke="#1d6fd1" stroke-width="1.5" opacity="0.5"/>
+<line x1="422.0" y1="114.8" x2="422.0" y2="383.4" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
 <text x="86.0" y="99.8" font-size="14" text-anchor="middle" fill="#d62828" font-weight="bold">+</text>
 <rect x="83.5" y="129.5" width="5.0" height="5.0" rx="1" fill="#6b6455"/>
 <rect x="83.5" y="150.5" width="5.0" height="5.0" rx="1" fill="#6b6455"/>
@@ -219,8 +219,8 @@
 <rect x="245.6" y="434.1" width="37.8" height="286.2" fill="#e4ddcc"/>
 <line x1="86.0" y1="436.1" x2="86.0" y2="718.3" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
 <line x1="107.0" y1="436.1" x2="107.0" y2="718.3" stroke="#1d6fd1" stroke-width="1.5" opacity="0.5"/>
-<line x1="422.0" y1="436.1" x2="422.0" y2="718.3" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
 <line x1="443.0" y1="436.1" x2="443.0" y2="718.3" stroke="#1d6fd1" stroke-width="1.5" opacity="0.5"/>
+<line x1="422.0" y1="436.1" x2="422.0" y2="718.3" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
 <rect x="83.5" y="442.4" width="5.0" height="5.0" rx="1" fill="#6b6455"/>
 <rect x="83.5" y="463.4" width="5.0" height="5.0" rx="1" fill="#6b6455"/>
 <rect x="83.5" y="484.4" width="5.0" height="5.0" rx="1" fill="#6b6455"/>
@@ -436,12 +436,12 @@
 <rect x="103.0" y="650.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
 <rect x="103.0" y="671.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
 <text x="107.0" y="637.9" font-size="15" text-anchor="middle" fill="#ff8a8a" font-weight="bold">+</text>
-<rect x="418.0" y="650.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
-<rect x="418.0" y="671.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
-<text x="422.0" y="637.9" font-size="15" text-anchor="middle" fill="#ff8a8a" font-weight="bold">+</text>
 <rect x="439.0" y="650.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
 <rect x="439.0" y="671.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
 <text x="443.0" y="637.9" font-size="15" text-anchor="middle" fill="#8fc1ff" font-weight="bold">−</text>
+<rect x="418.0" y="650.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
+<rect x="418.0" y="671.9" width="8" height="8" fill="#d9b24c" stroke="#8a6d1f"/>
+<text x="422.0" y="637.9" font-size="15" text-anchor="middle" fill="#ff8a8a" font-weight="bold">+</text>
 <text x="264.5" y="554.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">power module (Elegoo MB V2)</text>
 <rect x="167.0" y="580.5" width="6" height="6" fill="#d9b24c"/>
 <rect x="167.0" y="593.5" width="6" height="6" fill="#d9b24c"/>
@@ -521,8 +521,8 @@
 <circle cx="422.0" cy="342.0" r="4.0" fill="#e07a00"/>
 <path d="M 86.0 384.0 C 73.4 397.6, 73.4 410.2, 86.0 434.4" fill="none" stroke="#d62828" stroke-width="2.5" stroke-dasharray="4 3"/>
 <path d="M 107.0 384.0 C 94.4 397.6, 94.4 410.2, 107.0 434.4" fill="none" stroke="#1d6fd1" stroke-width="2.5" stroke-dasharray="4 3"/>
-<path d="M 422.0 384.0 C 409.4 397.6, 409.4 410.2, 422.0 434.4" fill="none" stroke="#d62828" stroke-width="2.5" stroke-dasharray="4 3"/>
 <path d="M 443.0 384.0 C 430.4 397.6, 430.4 410.2, 443.0 434.4" fill="none" stroke="#1d6fd1" stroke-width="2.5" stroke-dasharray="4 3"/>
+<path d="M 422.0 384.0 C 409.4 397.6, 409.4 410.2, 422.0 434.4" fill="none" stroke="#d62828" stroke-width="2.5" stroke-dasharray="4 3"/>
 <circle cx="146.9" cy="783.0" r="11" fill="#222" stroke="#fff" stroke-width="1.5"/>
 <text x="146.9" y="787.5" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
 <circle cx="456.7" cy="549.9" r="11" fill="#222" stroke="#fff" stroke-width="1.5"/>

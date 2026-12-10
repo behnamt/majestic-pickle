@@ -129,8 +129,8 @@
 <rect x="430.9" y="318.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="430.9" y="344.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="430.9" y="370.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
-<line x1="486.0" y1="116.8" x2="486.0" y2="402.4" stroke="#1d6fd1" stroke-width="1.5" opacity="0.5"/>
-<text x="486.0" y="426.4" font-size="14" text-anchor="middle" fill="#1d6fd1" font-weight="bold">−</text>
+<line x1="486.0" y1="116.8" x2="486.0" y2="402.4" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
+<text x="486.0" y="426.4" font-size="14" text-anchor="middle" fill="#d62828" font-weight="bold">+</text>
 <rect x="482.9" y="136.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="482.9" y="162.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="482.9" y="188.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
@@ -141,8 +141,8 @@
 <rect x="482.9" y="318.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="482.9" y="344.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="482.9" y="370.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
-<line x1="512.0" y1="116.8" x2="512.0" y2="402.4" stroke="#d62828" stroke-width="1.5" opacity="0.5"/>
-<text x="512.0" y="426.4" font-size="14" text-anchor="middle" fill="#d62828" font-weight="bold">+</text>
+<line x1="512.0" y1="116.8" x2="512.0" y2="402.4" stroke="#1d6fd1" stroke-width="1.5" opacity="0.5"/>
+<text x="512.0" y="426.4" font-size="14" text-anchor="middle" fill="#1d6fd1" font-weight="bold">−</text>
 <rect x="508.9" y="136.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="508.9" y="162.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
 <rect x="508.9" y="188.9" width="6.2" height="6.2" rx="1" fill="#6b6455"/>
