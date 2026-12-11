@@ -45,3 +45,4 @@ See [docs/experiment-plan.md](docs/experiment-plan.md) for all 15 and [docs/pin-
 | 09 | (inside [10](10-full-voice-loop/)) | Included in 10 |
 | 10 | [10-full-voice-loop](10-full-voice-loop/) | Passed |
 | 11 | [11-interrupt-latency](11-interrupt-latency/) | Passed |
+| 12 | [12-personalities](12-personalities/) | Ready to run |
