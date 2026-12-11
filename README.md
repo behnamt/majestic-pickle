@@ -44,4 +44,4 @@ See [docs/experiment-plan.md](docs/experiment-plan.md) for all 15 and [docs/pin-
 | 08 | [08-record-playback](08-record-playback/) | Passed |
 | 09 | (inside [10](10-full-voice-loop/)) | Included in 10 |
 | 10 | [10-full-voice-loop](10-full-voice-loop/) | Passed |
-| 11 | [11-interrupt-latency](11-interrupt-latency/) | Ready to run |
+| 11 | [11-interrupt-latency](11-interrupt-latency/) | Passed |
