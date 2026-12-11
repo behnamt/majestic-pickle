@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0.6in" height="0.6in" viewBox="0 0 60 60">
+<g id="breadboard">
+<circle cx="30" cy="30" r="29.5" fill="#6a2c91" stroke="#3d1456" stroke-width="1"/>
+<circle cx="14" cy="30" r="2.6" fill="#d9b04c"/><circle cx="14" cy="30" r="1.1" fill="#111111"/>
+<text x="33" y="29" font-family="DroidSans" font-size="7.5" fill="#ffffff" text-anchor="middle">INMP441</text>
+<text x="33" y="37" font-family="DroidSans" font-size="6.5" fill="#ffffff" text-anchor="middle">mic</text>
+<circle id="connector0pin" cx="20" cy="5" r="2.8" fill="#d9b04c" stroke="#7a5c12" stroke-width="0.8"/>
+<text x="20" y="15" font-family="DroidSans" font-size="4.6" fill="#ffffff" text-anchor="middle">L/R</text>
+<circle id="connector1pin" cx="30" cy="5" r="2.8" fill="#d9b04c" stroke="#7a5c12" stroke-width="0.8"/>
+<text x="30" y="15" font-family="DroidSans" font-size="4.6" fill="#ffffff" text-anchor="middle">WS</text>
+<circle id="connector2pin" cx="40" cy="5" r="2.8" fill="#d9b04c" stroke="#7a5c12" stroke-width="0.8"/>
+<text x="40" y="15" font-family="DroidSans" font-size="4.6" fill="#ffffff" text-anchor="middle">SCK</text>
+<circle id="connector3pin" cx="20" cy="55" r="2.8" fill="#d9b04c" stroke="#7a5c12" stroke-width="0.8"/>
+<text x="20" y="50" font-family="DroidSans" font-size="4.6" fill="#ffffff" text-anchor="middle">SD</text>
+<circle id="connector4pin" cx="30" cy="55" r="2.8" fill="#d9b04c" stroke="#7a5c12" stroke-width="0.8"/>
+<text x="30" y="50" font-family="DroidSans" font-size="4.6" fill="#ffffff" text-anchor="middle">VDD</text>
+<circle id="connector5pin" cx="40" cy="55" r="2.8" fill="#d9b04c" stroke="#7a5c12" stroke-width="0.8"/>
+<text x="40" y="50" font-family="DroidSans" font-size="4.6" fill="#ffffff" text-anchor="middle">GND</text>
+</g>
+</svg>

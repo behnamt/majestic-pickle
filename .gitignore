@@ -13,3 +13,6 @@ secrets.h
 
 # Generated voice clips (see 06-clips-from-flash/make_clips.py)
 06-clips-from-flash/data/
+
+# Mic recordings made by 07-mic-level-meter/record.py (voices stay on this Mac)
+07-mic-level-meter/recordings/

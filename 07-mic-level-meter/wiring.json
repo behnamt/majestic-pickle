@@ -1,0 +1,175 @@
+{
+ "parts": [
+  {
+   "id": "bb",
+   "part": "core/Half_breadboard_v2.fzp"
+  },
+  {
+   "id": "s3l",
+   "generic": {
+    "title": "S3-Zero",
+    "pins": [
+     "5V",
+     "GND",
+     "3V3",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ]
+   },
+   "x": 4.7,
+   "y": 91.5
+  },
+  {
+   "id": "s3r",
+   "generic": {
+    "title": "GPIO",
+    "pins": [
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "44",
+     "43"
+    ]
+   },
+   "x": 4.7,
+   "y": 69.5,
+   "rotate": 180
+  },
+  {
+   "id": "d",
+   "part": "core/diode_1N4001_300mil.fzp",
+   "x": -3.5,
+   "y": 149.5,
+   "rotate": 90
+  },
+  {
+   "id": "psu",
+   "part": "part.YwRobot_Breadbord_Power_885a9d51df38dd69d0602db6e1f848ab_3.fzp",
+   "x": 224.3,
+   "y": 0,
+   "label": "Power module: left 5V, right OFF"
+  },
+  {
+   "id": "mic",
+   "part": "07-mic-level-meter/parts/inmp441.fzp",
+   "x": 94.7,
+   "y": 67.5
+  }
+ ],
+ "wires": [
+  {
+   "from": "bb.pin2A",
+   "to": "bb.pin5W",
+   "color": "black"
+  },
+  {
+   "from": "bb.pin3B",
+   "to": "bb.pin21Y",
+   "color": "orange",
+   "via": [
+    [
+     31.7,
+     152
+    ],
+    [
+     179,
+     152
+    ]
+   ]
+  },
+  {
+   "from": "bb.pin9H",
+   "to": "bb.pin14H",
+   "color": "white",
+   "via": [
+    [
+     85.7,
+     36
+    ],
+    [
+     130.7,
+     36
+    ]
+   ]
+  },
+  {
+   "from": "bb.pin8H",
+   "to": "bb.pin13H",
+   "color": "brown",
+   "via": [
+    [
+     76.7,
+     31.5
+    ],
+    [
+     121.7,
+     31.5
+    ]
+   ]
+  },
+  {
+   "from": "bb.pin7H",
+   "to": "bb.pin12C",
+   "color": "purple",
+   "via": [
+    [
+     67.7,
+     27
+    ],
+    [
+     92.5,
+     27
+    ],
+    [
+     92.5,
+     126
+    ]
+   ]
+  },
+  {
+   "from": "bb.pin12J",
+   "to": "bb.pin13Z",
+   "color": "black",
+   "via": [
+    [
+     112.7,
+     20
+    ],
+    [
+     107,
+     20
+    ]
+   ]
+  },
+  {
+   "from": "bb.pin13B",
+   "to": "bb.pin18Y",
+   "color": "orange",
+   "via": [
+    [
+     152,
+     135
+    ]
+   ]
+  },
+  {
+   "from": "bb.pin14C",
+   "to": "bb.pin19Z",
+   "color": "black",
+   "via": [
+    [
+     161,
+     126
+    ]
+   ]
+  }
+ ]
+}
