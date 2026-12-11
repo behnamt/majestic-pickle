@@ -10,3 +10,6 @@ build/
 # Secrets (Wi-Fi passwords, API keys)
 secrets.h
 *.env
+
+# Generated voice clips (see 06-clips-from-flash/make_clips.py)
+06-clips-from-flash/data/
