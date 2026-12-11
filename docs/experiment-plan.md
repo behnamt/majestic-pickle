@@ -91,6 +91,8 @@ The goal is to prove the whole chain (button → mic → Gemini Live → speaker
 - **Learn:** whether the two I2S ports run together cleanly; speaker-to-mic feedback when both are on the breadboard.
 
 ## 09 Talk to Gemini, text replies
+*Built together with 10 in `10-full-voice-loop`: its transcript and `/mute` cover this step.*
+
 - **Do:** merge 03 + 08. While held, stream mic audio (16 kHz PCM16, base64 chunks of about 100 ms) to Gemini Live with automatic voice detection off. Button down sends `activityStart`, button up sends `activityEnd`. The reply's transcript comes back in Serial; its audio is still dropped.
 - **Pass:** spoken questions get sensible text answers; no Wi-Fi stalls during streaming.
 - **Learn:** upload bandwidth, chunk size, how the S3 handles TLS + I2S at once (pin audio to one core, network to the other).

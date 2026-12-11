@@ -42,3 +42,5 @@ See [docs/experiment-plan.md](docs/experiment-plan.md) for all 15 and [docs/pin-
 | 06 | [06-clips-from-flash](06-clips-from-flash/) | Passed |
 | 07 | [07-mic-level-meter](07-mic-level-meter/) | Passed |
 | 08 | [08-record-playback](08-record-playback/) | Passed |
+| 09 | (inside [10](10-full-voice-loop/)) | Included in 10 |
+| 10 | [10-full-voice-loop](10-full-voice-loop/) | Passed |
