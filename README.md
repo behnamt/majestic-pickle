@@ -46,3 +46,5 @@ See [docs/experiment-plan.md](docs/experiment-plan.md) for all 15 and [docs/pin-
 | 10 | [10-full-voice-loop](10-full-voice-loop/) | Passed |
 | 11 | [11-interrupt-latency](11-interrupt-latency/) | Passed |
 | 12 | [12-personalities](12-personalities/) | Passed |
+| 13 | [13-settings-page](13-settings-page/) | Ready to run |
+| 16 | [16-full-pickle](16-full-pickle/) | Ready to run |

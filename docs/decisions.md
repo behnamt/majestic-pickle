@@ -17,13 +17,15 @@
 | 9 Dec 2026 | Own small WebSocket client (`WsClient.h`) instead of the arduinoWebSockets library | The library drops close reasons, which carry Gemini's error messages |
 | 9 Dec 2026 | TLS checked against the core's built-in CA bundle | Nothing pinned to expire; costs about 70 KB of flash |
 | 9 Dec 2026 | Bench power: 2x 18650 in series → Elegoo power module at the far end of the breadboard → 5 V rail; S3-Zero 5V fed through a 1N4007 | Parts on hand. The diode stops USB and battery feeding each other, so uploads need no rewiring ([power.md](power.md)) |
+| 11 Dec 2026 | Partition scheme "Minimal SPIFFS" (1.9 MB app x2, 128 KB files) from Experiment 13 on | The web page pushed the sketch to 1.3 MB, over the default 1.2 MB; it also allows updates over Wi-Fi |
+| 11 Dec 2026 | Wi-Fi, key and model saved in the board's flash (Preferences), entered on a setup page; no `secrets.h` after Experiment 12 | A fresh pickle can be set up from a phone |
 
 ## Open questions
 1. Is 2 MB PSRAM enough for TLS + audio buffers + web server? (Experiments 03, 10, 13) So far: after 10 turns in 03, 230 KB heap (lowest 216 KB) and 1973 KB PSRAM still free.
 2. Does the tiny ceramic antenna reach Wi-Fi well enough inside the shell? (01, 15)
 3. Is the S3-Zero's LDO fine straight from a LiPo, or is a buck-boost needed? (14)
 4. Which Gemini Live voice? The model is settled for now: `gemini-4-live` worked in 03, with first words in 450-550 ms. Pick the voice in 12.
-10. Flash budget: Experiment 03 alone fills 86% of the default 1.3 MB app partition. Which partition scheme leaves room for audio, web server, OTA and clips? (06)
+10. ~~Flash budget~~ Answered in 13: Minimal SPIFFS. The sketch with audio, web page and Gemini is 1.3 MB of the 1.9 MB.
 5. Triple tap: speak the address, repeat last answer, random fortune, or volume?
 6. Settings page style: plain or pickle-themed?
 7. Settings PIN on or off by default?
