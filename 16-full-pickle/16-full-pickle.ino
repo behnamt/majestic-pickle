@@ -11,11 +11,16 @@
 // - the battery on GPIO2: Serial every 30 s and on the status page. Below 3.5 V it warns and caps
 //   the volume at 40 %; below 3.35 V it says goodbye and goes to deep sleep (a press wakes it);
 // - Gemini reconnects by itself after a dropped connection or Wi-Fi;
+// - the button held while powering on: 5 s opens Wi-Fi setup, 15 s is a factory reset (BootHold.h);
+// - a tap while it is quiet steps the volume: 20, 40, 90 % (Taps.h);
 // - optional amp shutdown on GPIO13 (USE_AMP_SD in Audio.h, off by default).
 // Serial Monitor: 115200 baud, line ending "Newline". Type a question, or /help.
 //
 // SWITCH THE BATTERY OFF before plugging USB into the S3-Zero: its 5V pin is USB's VBUS, and USB
 // would push 5 V into the TP4056's output and the LiPo.
+
+// Set to 0 to silence the timestamped "[ms]" debug lines. /mic and /tone work either way.
+#define PICKLE_DEBUG 1
 
 #include <WiFi.h>
 #include <LittleFS.h>
@@ -30,6 +35,8 @@
 #include "Audio.h"
 #include "WsClient.h"
 #include "Battery.h"
+#include "BootHold.h"
+#include "Taps.h"
 #include "Wav.h"
 #include <driver/rtc_io.h>
 
@@ -40,8 +47,8 @@ const uint8_t BOOT_KEY = 0;
 const char *GEMINI_HOST = "generativelanguage.googleapis.com";
 const char *GEMINI_PATH =
   "/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=";
-const uint32_t DOUBLE_TAP_MS = 500;  // two taps closer than this switch personality
 const uint32_t REPLY_TIMEOUT_MS = 30000;
+const uint32_t EMPTY_TURN_MS = 3000;  // "turn complete" without an answer: wait this long for one
 const uint32_t CHUNK_BYTES = MIC_RATE * 2 / 10;     // 100 ms of mic audio per message
 const uint32_t PRE_BYTES = MIC_RATE * 2 / 5;        // 200 ms kept from before the press
 const uint32_t TAP_BYTES = MIC_RATE * 2 * 3 / 10;   // shorter than 300 ms is a tap
@@ -62,7 +69,9 @@ const int MAX_PEOPLE = 8;
 Persona people[MAX_PEOPLE];
 int peopleCount = 0;
 int current = 0;
-uint32_t lastTapAt = 0;
+Taps taps;
+bool pressWasBusy = false;   // it was talking or thinking when the button went down
+uint32_t beepUntil = 0;      // the volume beep is playing: that is not "talking"
 
 enum TalkState { IDLE, HELD, SENDING };  // HELD: pressed, but it may still be a tap
 
@@ -73,6 +82,8 @@ struct Turn {
   uint32_t upBytes = 0, upMessages = 0, slowestSend = 0;  // your voice
   bool answered = false;    // anything at all has come back
   long totalTokens = -1;
+  uint32_t messages = 0, audioMessages = 0;  // from Gemini, since the turn began
+  uint32_t emptyEndAt = 0;  // Gemini said "turn complete" without having answered
 };
 
 WsClient ws;
@@ -111,6 +122,42 @@ uint32_t lastUse = 0;        // last turn, for telling a dropped connection from
 bool wantSession = false;    // reconnect by itself
 uint32_t retryAt = 0, retryDelay = 2000;
 uint32_t lastBattReport = 0, lastLowWarn = 0;
+MicStats heldMic;            // the mic while the button was last held
+uint32_t sendFails = 0, activityStartAt = 0, activityEndAt = 0;
+String lastMessage = "none";  // kind of the latest server message
+uint32_t lastMessageAt = 0;
+
+struct LedLook {
+  uint8_t r, g, b;
+  const char *name;
+};
+enum LedState { LED_OFF, LED_STARTING, LED_CONNECTING, LED_LISTENING, LED_TALKING, LED_THINKING,
+                LED_DIPPED, LED_ASLEEP, LED_LOW, LED_READY, LED_ERROR, LED_SETUP, LED_VOLUME };
+const LedLook LOOKS[] = {
+  {0, 0, 0, "off"},
+  {0, 20, 10, "teal: starting up (hold the button now for Wi-Fi setup or factory reset)"},
+  {30, 20, 0, "steady yellow: connecting to Wi-Fi or Gemini"},
+  {40, 0, 0, "red: button held, listening"},
+  {0, 0, 30, "blue: talking"},
+  {30, 20, 0, "blinking yellow: your turn was sent, waiting for Gemini's answer"},
+  {20, 0, 20, "purple: the power dipped and it restarted"},
+  {6, 3, 0, "steady dim amber: NOT connected to Gemini, the next press connects"},
+  {30, 8, 0, "green with orange flashes: ready, battery low"},
+  {0, 6, 0, "dim green: ready"},
+  {40, 0, 0, "red: error or battery empty"},
+  {0, 0, 30, "slow blue blink: Wi-Fi setup, join \"MysticPickle-setup\" on your phone"},
+  {25, 25, 25, "white: volume changed by a tap"},
+};
+
+// One debug line, with the time in ms since power-on.
+#define DBG(...) do { \
+    if (PICKLE_DEBUG) { \
+      endTranscript(); \
+      Serial.printf("[%8lu] ", (unsigned long)millis()); \
+      Serial.printf(__VA_ARGS__); \
+      Serial.println(); \
+    } \
+  } while (0)
 
 // ---- LED, memory, transcript ----------------------------------------------------
 
@@ -123,14 +170,39 @@ void led(uint8_t r, uint8_t g, uint8_t b) {
   }
 }
 
+// Shows a state, and logs it when it changes.
+void setLed(int state) {
+  static int shown = -1;
+  if (state != shown) {
+    shown = state;
+    DBG("LED %s", LOOKS[state].name);
+  }
+  bool on = true;
+  const LedLook *look = &LOOKS[state];
+  if (state == LED_THINKING) on = (millis() / 250) % 2;
+  if (state == LED_SETUP) on = (millis() / 1000) % 2;
+  if (state == LED_LOW && (millis() / 1000) % 4) look = &LOOKS[LED_READY];
+  if (on) led(look->r, look->g, look->b);
+  else led(0, 0, 0);
+}
+
+bool beeping(uint32_t at) { return beepUntil && (int32_t)(at - beepUntil) < 0; }
+
 void showLed() {
-  if (talkState != IDLE) led(40, 0, 0);                                      // red: listening
-  else if (speaking)     led(0, 0, 30);                                      // blue: talking
-  else if (awaiting)     (millis() / 250) % 2 ? led(30, 20, 0) : led(0, 0, 0);  // yellow blink: thinking
-  else if (brownedOut)   led(20, 0, 20);                                     // purple: power dipped
-  else if (!ready)       led(6, 3, 0);                                       // dim amber: asleep
-  else if (battery.low)  (millis() / 1000) % 4 ? led(0, 6, 0) : led(30, 8, 0);   // green, orange flash: battery low
-  else                   led(0, 6, 0);                                       // dim green: ready
+  if (talkState != IDLE) setLed(LED_LISTENING);
+  else if (beeping(millis())) setLed(LED_VOLUME);
+  else if (speaking)     setLed(LED_TALKING);
+  else if (awaiting)     setLed(LED_THINKING);
+  else if (brownedOut)   setLed(LED_DIPPED);
+  else if (setupMode)    setLed(LED_SETUP);
+  else if (!ready)       setLed(LED_ASLEEP);
+  else if (battery.low)  setLed(LED_LOW);
+  else                   setLed(LED_READY);
+}
+
+void printLegend() {
+  Serial.println("LED colors:");
+  for (const LedLook &l : LOOKS) Serial.printf("  %s\n", l.name);
 }
 
 void printMemory() {
@@ -152,6 +224,261 @@ void transcript(char who, const char *text) {
     speaker = who;
   }
   Serial.print(text);
+}
+
+// ---- Debugging ------------------------------------------------------------------
+
+// The mic's level as text: RMS, peak and a bar from -70 to -10 dB.
+String micText(const MicStats &m) {
+  if (!m.samples) return "mic: NO SAMPLES from the I2S port";
+  char bar[21], out[150];
+  int n = constrain((int)((m.rmsDb() + 70) / 3), 0, 20);
+  for (int i = 0; i < 20; i++) bar[i] = i < n ? '#' : '.';
+  bar[20] = '\0';
+  snprintf(out, sizeof(out), "mic RMS %6.1f dB, peak %6.1f dB |%s|%s%s", m.rmsDb(), m.peakDb(), bar,
+           m.flat() ? " FLAT: no signal from the mic" : "", m.clipped ? " clipped" : "");
+  return out;
+}
+
+// Names the parts of a server message, such as "serverContent.turnComplete", without the contents.
+String messageKind(const char *msg) {
+  String kind, parent;
+  int depth = 0;
+  const char *p = msg;
+  while (*p) {
+    char c = *p++;
+    if (c == '{' || c == '[') depth++;
+    else if (c == '}' || c == ']') depth--;
+    else if (c == '"') {
+      const char *start = p;
+      while (*p && *p != '"') p += (*p == '\\' && p[1]) ? 2 : 1;
+      if (!*p) break;
+      const char *end = p++;
+      if (depth > 2 || end - start > 40) continue;
+      while (*p == ' ' || *p == '\n' || *p == '\r' || *p == '\t') p++;
+      if (*p != ':') continue;  // a value, not a name
+      String name;
+      name.concat(start, end - start);
+      if (depth == 1) {
+        parent = name;
+        if (name != "serverContent") kind += (kind.length() ? ", " : "") + name;
+      } else if (parent == "serverContent") {
+        kind += (kind.length() ? ", " : "") + parent + "." + name;
+      }
+    }
+  }
+  return kind.length() ? kind : String("(empty)");
+}
+
+void logMessage(const char *msg, size_t len, uint32_t audio) {
+  static uint32_t lastAudioLog = 0;
+  turn.messages++;
+  lastMessage = messageKind(msg);
+  lastMessageAt = millis();
+  if (audio) {  // many a second: the first, then a running total
+    if (turn.audioMessages++ && millis() - lastAudioLog < 500) return;
+    lastAudioLog = millis();
+    DBG("<- audio: %lu bytes in this message, %lu before it, %lu bytes waiting for the speaker%s",
+        (unsigned long)audio, (unsigned long)turn.audioBytes, (unsigned long)speakerRing.used(),
+        dropReply ? " (dropped: you cut this answer off)" : "");
+    return;
+  }
+  // The body helps with errors. The resumption handle stays out of logs that get pasted around.
+  char start[121];
+  size_t n = 0;
+  bool hide = strstr(msg, "sessionResumptionUpdate") != nullptr;
+  for (const char *p = msg; *p && n < sizeof(start) - 1 && !hide; p++) {
+    if (*p != '\n' && *p != '\r' && !(*p == ' ' && n && start[n - 1] == ' ')) start[n++] = *p;
+  }
+  start[n] = '\0';
+  DBG("<- %s (%u bytes) %s", lastMessage.c_str(), (unsigned)len, start);
+}
+
+void dumpState() {
+  Serial.println("  ---- state ----");
+  Serial.printf("  Wi-Fi %s, %d dBm. Gemini session %s, socket %s\n",
+                WiFi.status() == WL_CONNECTED ? "connected" : "NOT connected", (int)WiFi.RSSI(),
+                ready ? "ready" : "NOT ready", ws.connected() ? "open" : "CLOSED");
+  if (activityEndAt) {
+    Serial.printf("  last voice turn: activityStart %lu ms ago, activityEnd %lu ms ago\n",
+                  (unsigned long)(millis() - activityStartAt), (unsigned long)(millis() - activityEndAt));
+  }
+  Serial.printf("  sent: %lu chunks, %lu bytes of voice. Send failures since power-on: %lu\n",
+                (unsigned long)turn.upMessages, (unsigned long)turn.upBytes, (unsigned long)sendFails);
+  Serial.printf("  received this turn: %lu messages, %lu with audio (%lu bytes). Skipped as too large: %lu\n",
+                (unsigned long)turn.messages, (unsigned long)turn.audioMessages,
+                (unsigned long)turn.audioBytes, (unsigned long)ws.skippedMessages());
+  if (lastMessageAt) {
+    Serial.printf("  last server message: %s, %lu ms ago\n", lastMessage.c_str(),
+                  (unsigned long)(millis() - lastMessageAt));
+  }
+  Serial.printf("  while you held the button: %s\n", micText(heldMic).c_str());
+  printMemory();
+  Serial.println("  ---------------");
+}
+
+// Every 250 ms while the button is held.
+void watchHeldMic(bool last = false) {
+  static uint32_t shownAt = 0;
+  if (!last && millis() - shownAt < 250) return;
+  shownAt = millis();
+  MicStats now = takeMicStats();
+  heldMic.add(now);
+  if (last) return;
+  uint32_t heldMs = millis() - pressMs.load();
+  DBG("%s  held %lu ms: captured %lu of about %lu bytes, sent %lu chunks / %lu bytes, send failures %lu",
+      micText(now).c_str(), (unsigned long)heldMs, (unsigned long)(micRing.head.load() - pressPos.load()),
+      (unsigned long)(heldMs * (MIC_RATE / 1000) * 2), (unsigned long)turn.upMessages,
+      (unsigned long)turn.upBytes, (unsigned long)sendFails);
+}
+
+// Playback and Wi-Fi changes, seen from the loop.
+void watchChanges() {
+  static bool wasSpeaking = false;
+  static int wifiWas = -1;
+  static uint32_t startedAt = 0;
+  bool now = speaking;
+  if (now != wasSpeaking) {
+    wasSpeaking = now;
+    if (now) {
+      startedAt = millis();
+      DBG("speaker: playback started, %lu bytes waiting", (unsigned long)speakerRing.used());
+    } else {
+      DBG("speaker: playback ended after %lu ms", (unsigned long)(millis() - startedAt));
+    }
+  }
+  int wifi = WiFi.status();
+  if (wifi != wifiWas) {
+    wifiWas = wifi;
+    DBG("Wi-Fi: %s (status %d), %d dBm", wifi == WL_CONNECTED ? "connected" : "not connected", wifi, (int)WiFi.RSSI());
+  }
+}
+
+// /mic: five seconds of level, then one second of the other channel. Gemini is not involved.
+MicStats measureMic(uint32_t ms, bool show) {
+  MicStats all;
+  takeMicStats();
+  for (uint32_t t0 = millis(); millis() - t0 < ms;) {
+    delay(250);
+    MicStats now = takeMicStats();
+    all.add(now);
+    micRing.skipTo(micRing.head.load());
+    if (show) Serial.printf("  %s\n", micText(now).c_str());
+  }
+  return all;
+}
+
+void setMicSlot(int slot) {
+  micSlotWanted = slot;
+  for (uint32_t t0 = millis(); micSlot.load() != slot && millis() - t0 < 2500;) delay(10);
+  delay(400);  // the mic and the high-pass settle
+}
+
+// The next raw 32-bit words from the I2S port, as hex. A live mic gives changing words.
+void printMicWords(const char *label) {
+  micGrab = true;
+  for (uint32_t t0 = millis(); micGrab.load() && millis() - t0 < 1500;) delay(5);
+  if (micGrab.exchange(false)) {
+    Serial.printf("  raw words, %s: none arrived\n", label);
+    return;
+  }
+  Serial.printf("  raw words, %s:", label);
+  for (int32_t w : micWords) Serial.printf(" %08lX", (unsigned long)(uint32_t)w);
+  Serial.println();
+}
+
+// Reads SD with a weak pull up or down. A line that nobody drives follows the pull.
+// Returns 0 or 1 for a steady level, -1 for anything else.
+int sdLevelWith(gpio_pull_mode_t pull) {
+  gpio_set_pull_mode((gpio_num_t)MIC_SD, pull);
+  delay(300);
+  MicStats m = measureMic(250, false);
+  if (!m.flat()) return -1;
+  return m.rawMin == 0 ? 0 : m.rawMin == -1 ? 1 : -1;
+}
+
+// Is our own clock really moving on the pin? A clock wire shorted to GND or 3V3 stays put.
+bool pinToggles(int8_t pin) {
+  gpio_input_enable((gpio_num_t)pin);  // listen to the pin while the I2S port drives it
+  int high = 0;
+  for (int i = 0; i < 4000; i++) high += gpio_get_level((gpio_num_t)pin);
+  return high > 200 && high < 3800;
+}
+
+void testMic() {
+  stopSpeaker();
+  uint32_t errors = micReadErrors.load();
+  Serial.println("Mic test, about 8 s: talk, clap, then stay quiet. Gemini is not used.");
+  uint32_t t0 = millis();
+  MicStats left = measureMic(5000, true);
+  uint32_t took = millis() - t0;
+  bool sckMoves = pinToggles(MIC_SCK), wsMoves = pinToggles(MIC_WS);
+  printMicWords("left ");
+  int up = sdLevelWith(GPIO_PULLUP_ONLY), down = sdLevelWith(GPIO_PULLDOWN_ONLY);
+  gpio_set_pull_mode((gpio_num_t)MIC_SD, GPIO_FLOATING);
+  setMicSlot(1);
+  MicStats right = measureMic(1000, false);
+  printMicWords("right");
+  setMicSlot(0);
+  errors = micReadErrors.load() - errors;
+
+  uint32_t want = took * (MIC_RATE / 1000) * 4, got = left.samples * 4;
+  Serial.printf("  read from I2S: %lu of about %lu bytes expected in %lu ms (%lu%%), %lu read errors\n",
+                (unsigned long)got, (unsigned long)want, (unsigned long)took,
+                (unsigned long)(got * 100ULL / want), (unsigned long)errors);
+  Serial.printf("  clocks: SCK (GPIO7) %s, WS (GPIO8) %s\n", sckMoves ? "running" : "STUCK",
+                wsMoves ? "running" : "STUCK");
+  Serial.printf("  left channel (the one used): %s\n", micText(left).c_str());
+  Serial.printf("  right channel:               %s\n", micText(right).c_str());
+  if (left.samples) Serial.printf("  raw values %ld to %ld\n", (long)left.rawMin, (long)left.rawMax);
+
+  if (got < want * 9ULL / 10 || errors) {
+    Serial.println("  RESULT: the I2S port delivers too little. That is the board or the sketch, not your wiring.");
+  } else if (!sckMoves || !wsMoves) {
+    Serial.println("  RESULT: a clock line cannot move: its wire touches GND, 3V3 or another pin.");
+  } else if (left.flat() && right.samples && !right.flat()) {
+    Serial.println("  RESULT: the mic answers on the RIGHT channel. Connect its L/R pin to GND.");
+  } else if (left.flat()) {
+    Serial.println("  RESULT: the I2S port runs, but there is NO SIGNAL from the mic.");
+    if (up == 1 && down == 0) {
+      Serial.println("  Nothing drives the SD line (GPIO9): its wire is off or on the wrong pin, or the mic has no\n"
+                     "  power or no clock.");
+    } else if (up == 0 && down == 0) {
+      Serial.println("  Something holds the SD line (GPIO9) at 0: a wire on GND, or a mic without power.");
+    } else if (up == 1 && down == 1) {
+      Serial.println("  Something holds the SD line (GPIO9) high: is it on the 3V3 or VDD row?");
+    }
+    Serial.println("  Go by the names printed on the mic. Measure 3.3 V between its VDD and GND pins. Then check\n"
+                   "  SD to GPIO9, SCK to GPIO7, WS to GPIO8, L/R to GND, and the solder joints of its header.");
+  } else if (left.rmsDb() > -12) {
+    Serial.println("  RESULT: loud noise all the time. A loose wire (SD, SCK or WS) does that.");
+  } else if (left.peakDb() < -60) {
+    Serial.println("  RESULT: the mic is alive but heard almost nothing. Did you talk? Try again, closer.");
+  } else {
+    Serial.println("  RESULT: the mic works.");
+  }
+  handled = presses;  // forget presses made during the test
+}
+
+// /tone: the amp and speaker alone.
+void testTone() {
+  static const uint16_t NOTES[] = {440, 440, 440, 440, 880, 880, 880, 880};
+  if (muted) {
+    Serial.println("The speaker is muted: type /mute first.");
+    return;
+  }
+  stopSpeaker();
+  delay(60);
+  Serial.printf("Tone test: 440 Hz, then 880 Hz, one second in all, at volume %d%%.\n", volumePercent.load());
+  playNotes(NOTES, 8);
+  bool started = false;
+  for (uint32_t t0 = millis(); millis() - t0 < 3000 && (speaking || speakerRing.used());) {
+    if (speaking) started = true;
+    delay(5);
+  }
+  Serial.println(started ? "  The board played it. Heard nothing? Check the amp by its printed names: VIN, GND,\n"
+                           "  BCLK to GPIO4, LRC to GPIO5, DIN to GPIO6, and the speaker's two wires."
+                         : "  Playback never started: that is the sketch, not your wiring.");
 }
 
 // ---- Gemini ---------------------------------------------------------------------
@@ -202,7 +529,7 @@ void disconnected() {
 
 bool connectWifi() {
   Serial.println("Wi-Fi: joining...");
-  led(30, 20, 0);
+  setLed(LED_CONNECTING);
   uint32_t t0 = millis();
   WiFi.mode(WIFI_STA);
   WiFi.begin(wifiSsid.c_str(), wifiPass.c_str());
@@ -233,7 +560,7 @@ bool openSession() {
   Serial.printf("Gemini: connecting as %s (voice %s, %s), model %s%s\n", people[current].name.c_str(),
                 people[current].voice.c_str(), people[current].language.c_str(), model.c_str(),
                 resumeHandle.length() ? ", carrying on the conversation" : "");
-  led(30, 20, 0);
+  setLed(LED_CONNECTING);
   uint32_t t0 = millis();
   String path = String(GEMINI_PATH) + apiKey;
   if (!ws.connect(GEMINI_HOST, path.c_str())) {
@@ -242,7 +569,10 @@ bool openSession() {
     return false;
   }
   uint32_t tOpen = millis();
-  ws.sendText(setupMessage());
+  DBG("Gemini: WebSocket open after %lu ms, Wi-Fi %d dBm", (unsigned long)(tOpen - t0), (int)WiFi.RSSI());
+  String hello = setupMessage();
+  bool helloSent = ws.sendText(hello);
+  DBG("-> setup (%u bytes) %s", hello.length(), helloSent ? "sent, waiting for setupComplete" : "FAILED");
   while (!ready && ws.connected() && millis() - tOpen < 15000) {
     while (ws.poll()) handleMessage();
     delay(5);
@@ -257,6 +587,9 @@ bool openSession() {
     return false;
   }
   gemError = "";
+  wantSession = false;
+  retryAt = 0;
+  retryDelay = 2000;
   Serial.printf("Gemini: ready in %lu ms. Hold the button and talk.\n", (unsigned long)(millis() - t0));
   return true;
 }
@@ -271,6 +604,7 @@ bool connectGemini() {
 
 bool sendJson(const char *json, size_t len) {
   if (ws.sendText(json, len)) return true;
+  sendFails++;
   Serial.println("  sending failed");
   return false;
 }
@@ -309,7 +643,10 @@ void sendQuestion(const String &text, const char *label = "typed") {
   lastUse = millis();
   Serial.printf("\nYou (%s): %s\n", label, text.c_str());
   dropReply = false;
+  activityStartAt = activityEndAt = 0;  // typed, not spoken
+  heldMic = MicStats();
   awaiting = sendJson(out.c_str(), out.length());
+  DBG("-> clientContent, %u bytes", out.length());
 }
 
 // ---- Reply audio ----------------------------------------------------------------
@@ -417,7 +754,10 @@ void handleMessage() {
   if (showRaw) Serial.printf("  raw %u bytes: %.160s\n", (unsigned)len, msg);
 
   uint32_t audio = takeAudio(msg);
+  logMessage(msg, len, audio);
   if (audio && !dropReply) {
+    if (!turn.firstAudio) DBG("first audio %ld ms after your turn ended", (long)(millis() - turn.sentAt));
+    if (talkState == IDLE) awaiting = true;  // it did answer after all
     if (!turn.firstAudio) turn.firstAudio = millis();
     turn.audioBytes += audio;
     turn.answered = true;
@@ -449,6 +789,8 @@ void handleMessage() {
         endTranscript();
       } else if (awaiting && turn.answered) {
         finishTurn();
+      } else if (awaiting && !(content["interrupted"] | false)) {
+        turn.emptyEndAt = millis();  // no answer, or the late end of an older turn: loop() decides
       }
     }
   }
@@ -482,23 +824,31 @@ void handleTalk() {
     handled = presses;
     // While the pickle is talking the pre-roll holds its voice, not yours.
     micRing.skipTo(pressPos - (speaking ? 0 : PRE_BYTES));
+    bool sound = (speaking || speakerRing.used()) && !beeping(pressMs);
+    pressWasBusy = sound || (awaiting && !dropReply);
+    beepUntil = 0;
     if (speaking) stopAt = pressMs;
     stopSpeaker();
     if (awaiting) dropReply = true;
     brownedOut = false;
     talkState = HELD;
+    takeMicStats();
+    heldMic = MicStats();
+    DBG("button down (%lu ms ago)", (unsigned long)(millis() - pressMs.load()));
   }
 
   bool released = releases >= handled;
+  if (!released) watchHeldMic();
 
   if (talkState == HELD) {
     uint32_t held = (released ? releasePos.load() : micRing.head.load()) - pressPos;
     if (held < TAP_BYTES) {
       if (released) {  // a tap: stops the talking, and two in a row switch personality
         talkState = IDLE;
-        uint32_t now = millis();
-        bool twice = lastTapAt && now - lastTapAt < DOUBLE_TAP_MS;
-        lastTapAt = twice ? 0 : now;
+        bool twice = taps.tap(pressMs, releaseMs, pressWasBusy);
+        DBG("button up after %lu ms: %s", (unsigned long)(releaseMs.load() - pressMs.load()),
+            twice ? "double tap, next personality"
+            : pressWasBusy ? "tap, stop" : "tap, volume if no second one follows");
         if (twice && peopleCount > 1) {
           dropReply = awaiting = false;
           switchTo(current + 1);
@@ -511,9 +861,13 @@ void handleTalk() {
       }
       return;
     }
+    taps.talked();
     showLed();
     if (!ready && !connectGemini()) return giveUp("Not connected: what you said was dropped.");
     if (!cancelSent && !sendJson("{\"realtimeInput\":{\"activityStart\":{}}}")) return giveUp("Try again.");
+    DBG("-> activityStart%s", cancelSent ? " (already sent by the tap)" : "");
+    activityStartAt = millis();
+    activityEndAt = 0;
     cancelSent = false;  // the activity a tap opened is the one this turn uses
     endTranscript();
     Serial.println();
@@ -536,7 +890,16 @@ void handleTalk() {
     turn.upBytes += n;
     turn.upMessages++;
   } else if (released) {
+    watchHeldMic(true);
+    DBG("button up after %lu ms: hold", (unsigned long)(releaseMs.load() - pressMs.load()));
     if (!sendJson("{\"realtimeInput\":{\"activityEnd\":{}}}")) return giveUp("Try again.");
+    activityEndAt = millis();
+    DBG("-> activityEnd, after %lu chunks / %lu bytes of voice", (unsigned long)turn.upMessages,
+        (unsigned long)turn.upBytes);
+    DBG("whole turn: %s", micText(heldMic).c_str());
+    if (!heldMic.samples || heldMic.flat()) {
+      Serial.println("  NO SOUND FROM THE MIC: Gemini got silence. Type /mic to test it.");
+    }
     turn.sentAt = releaseMs;
     soundStartMs = 0;
     turnCount++;
@@ -653,6 +1016,9 @@ void printHelp() {
     "  /model [id]   show the model, or switch to another and reconnect\n"
     "  /new          start a new conversation\n"
     "  /mem          print memory now\n"
+    "  /mic          5 s mic level test, without Gemini\n"
+    "  /tone         test tone, for the amp and speaker\n"
+    "  /state        connection, counts and last message\n"
     "  /raw          show or hide the start of every message from the server\n"
     "  /help         this list\n");
 }
@@ -731,6 +1097,12 @@ void handleLine(String line) {
     reconnectFresh();
   } else if (cmd == "/mem") {
     printMemory();
+  } else if (cmd == "/mic") {
+    testMic();
+  } else if (cmd == "/tone") {
+    testTone();
+  } else if (cmd == "/state") {
+    dumpState();
   } else if (cmd == "/raw") {
     showRaw = !showRaw;
     Serial.printf("Raw messages %s.\n", showRaw ? "shown" : "hidden");
@@ -974,6 +1346,12 @@ void wakeSound() {
   if (!playClip("/wake.wav")) playNotes(CHIME, 3);
 }
 
+// Wi-Fi setup was asked for: two low notes and a high one, unlike the wake sound.
+void setupSound() {
+  static const uint16_t ASK[] = {392, 392, 784};
+  playNotes(ASK, 3);
+}
+
 void lowBatterySound() {
   static const uint16_t DOWN[] = {659, 523};
   if (!playClip("/low-battery.wav")) playNotes(DOWN, 2);
@@ -1004,7 +1382,9 @@ void sleepNow() {
 #endif
   pinMode(TALK_KEY, INPUT_PULLUP);
   delay(5);
-  while (digitalRead(TALK_KEY) == LOW) delay(10);  // let go first, or it wakes at once
+  for (uint32_t up = millis(); millis() - up < BOOT_DEBOUNCE_MS; delay(5)) {
+    if (digitalRead(TALK_KEY) == LOW) up = millis();  // let go first, or it wakes at once
+  }
   rtc_gpio_pullup_en((gpio_num_t)TALK_KEY);
   rtc_gpio_pulldown_dis((gpio_num_t)TALK_KEY);
   esp_sleep_enable_ext0_wakeup((gpio_num_t)TALK_KEY, 0);
@@ -1024,7 +1404,7 @@ void goodbye() {
     uint32_t t0 = millis();
     while (millis() - t0 < 12000 && (awaiting || speaking || speakerRing.used())) {
       if (ws.poll()) handleMessage();
-      led(40, 0, 0);
+      setLed(LED_ERROR);
       delay(5);
     }
     spoke = turn.answered;
@@ -1081,17 +1461,72 @@ void autoReconnect() {
   }
 }
 
+// A lone tap while it was quiet: low, medium, high, low... One, two or three notes at the new volume.
+void stepVolume() {
+  static const char *const NAMES[] = {"low", "medium", "high"};
+  static const uint16_t NOTES[] = {523, 659, 784};
+  int level = nextTapLevel(volumeIndex);
+  endTranscript();
+  Serial.printf("Tap: volume %s. ", NAMES[level]);
+  setVolume(TAP_VOLUMES[level]);
+  beepUntil = millis() + 400 + 120 * (level + 1);  // up to 300 ms before it starts, then the notes
+  playNotes(NOTES, level + 1);
+}
+
+// ---- The button at power-on -----------------------------------------------------
+
+// Runs before anything slow. Also gives the Serial Monitor time to attach. The LED is teal while
+// a press still counts, blinks blue while held, then solid blue (5 s) and red (15 s).
+BootAction watchBootHold() {
+  rtc_gpio_deinit((gpio_num_t)TALK_KEY);  // after deep sleep the pin still belongs to the wake-up circuit
+  pinMode(TALK_KEY, INPUT_PULLUP);
+  delay(20);  // let the pull-up settle
+  BootHold hold;
+  uint32_t t0 = millis();
+  while (!hold.done()) {
+    uint32_t now = millis();
+    // Nobody pressing: go on after 1 s with a Serial Monitor, after 3 s without.
+    if (hold.waiting() && now - t0 >= (Serial ? 1000u : 3000u)) break;
+    if (hold.update(digitalRead(TALK_KEY) == LOW, now)) {
+      unsigned long ms = hold.heldMs;
+      switch (hold.stage) {
+        case BootHold::COUNTING:    Serial.printf("[%8lu] power-on hold: button down\n", (unsigned long)now); break;
+        case BootHold::SETUP_ARMED: Serial.printf("[%8lu] power-on hold: %lu ms, let go now for Wi-Fi setup\n", (unsigned long)now, ms); break;
+        case BootHold::RESET_ARMED: Serial.printf("[%8lu] power-on hold: %lu ms, let go now for FACTORY RESET\n", (unsigned long)now, ms); break;
+        default: break;
+      }
+    }
+    switch (hold.stage) {
+      case BootHold::WAITING:     led(0, 20, 10); break;
+      case BootHold::COUNTING:    led(0, 0, (hold.heldMs / 200) % 2 ? 0 : 30); break;
+      case BootHold::SETUP_ARMED: led(0, 0, 30); break;
+      case BootHold::RESET_ARMED: led(40, 0, 0); break;
+      default:                    led(0, 0, 0); break;
+    }
+    delay(5);
+  }
+  while (!Serial && millis() - t0 < 3000) delay(10);  // let the Serial Monitor attach
+  BootAction action = hold.action();
+  if (hold.stage == BootHold::STUCK) {
+    Serial.println("Power-on hold: the button is down for 30 s. Stuck or shorted? Ignored, starting normally.");
+  } else if (hold.stage == BootHold::RELEASED) {
+    Serial.printf("Power-on hold: released after %lu ms -> %s\n", (unsigned long)hold.heldMs,
+                  action == BOOT_SETUP ? "Wi-Fi setup" : action == BOOT_RESET ? "FACTORY RESET" : "normal start");
+  }
+  return action;
+}
+
 // ---- Main -----------------------------------------------------------------------
 
 void setup() {
   Serial.begin(115200);
   bootKey.begin();
   brownedOut = esp_reset_reason() == ESP_RST_BROWNOUT;
-  led(0, 0, 0);
-  unsigned long t0 = millis();
-  while (!Serial && millis() - t0 < 3000) delay(10);  // let the Serial Monitor attach
+  BootAction bootAction = watchBootHold();
 
   Serial.println("\n=== Mystic Pickle ===");
+  Serial.printf("Built %s %s, debug lines %s\n", __DATE__, __TIME__, PICKLE_DEBUG ? "on" : "off");
+  if (PICKLE_DEBUG) printLegend();
   if (brownedOut) Serial.println("The last restart was a BROWNOUT: the power dipped. Use less volume.");
 
   prefs.begin("pickle", false);
@@ -1106,6 +1541,13 @@ void setup() {
       delay(200);
     }
     sleepNow();
+  }
+  if (bootAction == BOOT_RESET) {
+    for (int i = 0; i < 5; i++) {  // fast red blinks: erasing
+      led(i % 2 ? 0 : 40, 0, 0);
+      delay(120);
+    }
+    factoryReset();  // restarts
   }
 
   const char *problem = startAudio();
@@ -1125,10 +1567,11 @@ void setup() {
   applyVolume();
   loadPersonalities();
   listPeople();
-  led(0, 20, 10);
-  wakeSound();  // plays while Wi-Fi connects
+  setLed(LED_STARTING);
+  if (bootAction == BOOT_SETUP) setupSound();
+  else wakeSound();  // plays while Wi-Fi connects
 
-  bool online = wifiSsid.length() && connectWifi();
+  bool online = bootAction != BOOT_SETUP && wifiSsid.length() && connectWifi();
   if (online) {
     MDNS.begin("mysticpickle");
     MDNS.addService("http", "tcp", 80);
@@ -1166,6 +1609,7 @@ void loop() {
   }
   if (talkState == IDLE) readSerial();
   handleTalk();
+  if (talkState == IDLE && presses == handled && taps.volumeStep(millis())) stepVolume();
   if (ws.poll()) handleMessage();  // one per pass, so a tap stops a long answer at once
 
   if (ready && !ws.connected()) {
@@ -1181,6 +1625,14 @@ void loop() {
   }
   autoReconnect();
   watchBattery();
+  watchChanges();
+  if (awaiting && talkState == IDLE && turn.emptyEndAt && !turn.answered &&
+      millis() - turn.emptyEndAt > EMPTY_TURN_MS) {
+    awaiting = false;
+    endTranscript();
+    Serial.println("  Gemini ended the turn without an answer: it probably heard nothing it understood.");
+    dumpState();
+  }
   if (goingAway && talkState == IDLE && !awaiting) {
     Serial.println("Gemini: this connection is about to end, moving to a new one.");
     ws.close();
@@ -1190,6 +1642,7 @@ void loop() {
     awaiting = dropReply = false;
     endTranscript();
     Serial.printf("  no end of answer after %lu s\n", (unsigned long)(REPLY_TIMEOUT_MS / 1000));
+    dumpState();
   }
   if (stopAt && stoppedMs.load() >= stopAt) {
     Serial.printf("  stopped: the speaker obeyed %lu ms after the press (the amp's own buffer adds a few more)\n",

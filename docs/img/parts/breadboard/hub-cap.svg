@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0.32in" height="0.6in" viewBox="0 0 32 60">
+<g id="breadboard">
+<path d="M13 45 V48 H5 V10" fill="none" stroke="#f5f5f5" stroke-width="2.4"/><path d="M13 45 V48 H5 V10" fill="none" stroke="#444" stroke-width="1"/><path d="M22 45 V52 H5 V50" fill="none" stroke="#9a9a9a" stroke-width="1.4"/><rect x="8" y="2" width="20" height="43" rx="2.5" fill="#1d2a55" stroke="#0c1330" stroke-width="0.6"/><rect x="8.4" y="4" width="5" height="39" fill="#c9cfe0"/>
+<text x="10.90" y="25.00" font-family="DroidSans" font-size="6" fill="#111" text-anchor="middle">−</text>
+<text x="21.00" y="22.00" font-family="DroidSans" font-size="5" fill="#fff" text-anchor="middle">100</text>
+<text x="21.00" y="28.00" font-family="DroidSans" font-size="5" fill="#fff" text-anchor="middle">µF</text>
+<text x="21.50" y="41.50" font-family="DroidSans" font-size="6" fill="#fff" text-anchor="middle">+</text>
+<circle id="connector0pin" cx="5.00" cy="10.00" r="0.5" fill="#444"/><circle id="connector1pin" cx="5.00" cy="50.00" r="0.5" fill="#9a9a9a"/>
+</g>
+</svg>

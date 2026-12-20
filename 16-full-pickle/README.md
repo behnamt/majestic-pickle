@@ -38,7 +38,7 @@ Left to right along the board: **S3-Zero, mic, amp, power switch, button**. The 
 
 ### Mic power (moved)
 8. The old wires from b3 to the right + rail and from the mic's VDD and GND to the right rails come out. They would cross the switch.
-9. **a3** (3V3) to **a13** (mic VDD). **b2** (GND) to **b14** (mic GND). These are two short wires that run under the S3-Zero's pins, in the gap between rows a and b.
+9. **a3** (3V3) to the row of the mic's **VDD**, and **b2** (GND) to the row of the mic's **GND**. **Go by the names printed on your mic, not by the row numbers in the drawing.** The drawing's mic is a stand-in with VDD in row 13 and GND in row 14 (so a13 and b14), and yours may have its pins in another order. Check both with the meter before power goes on.
 10. The mic's L/R stays wired to the right − rail.
 
 ### Button (moved two rows right)
@@ -62,7 +62,7 @@ Before the S3-Zero sees the battery, measure:
 - TP4056 B+ to B−: the LiPo, 3.0-4.2 V.
 - Switch on: left + rail to left − rail, the same. Switch off: 0 V.
 - GPIO2's row (a5) to GND, switch on: half the battery (1.5-2.1 V).
-- a13 (mic VDD) to GND: 0 V until the S3-Zero runs, then 3.3 V. Never more.
+- The mic's VDD pin to the mic's GND pin: 0 V until the S3-Zero runs, then 3.3 V. Never more.
 
 The drawing is made by fritzing-render from [full-breadboard.json](../docs/img/full-breadboard.json): edit that and render it again.
 
@@ -89,12 +89,50 @@ It puts `wake.wav`, `low-battery.wav` and Experiment 12's `personalities.json` i
 | Do this | You get |
 |---|---|
 | Hold the button and talk, let go | The answer (LED red while you talk, yellow blink while it thinks, blue while it talks) |
-| Tap while it talks | It stops |
+| Hold the button **while powering on**, let go after **5 s** (LED turns solid blue) | New Wi-Fi setup, see below |
+| Hold the button **while powering on**, let go after **15 s** (LED turns red) | Factory reset, see below |
+| Tap while it talks or thinks | It stops |
+| Tap while it is quiet | Next volume: low (20 %), medium (40 %), high (90 %), low... Half a second later you hear one, two or three notes at the new volume, with a white flash. It is saved. On a low battery, high stays held at 40 % |
 | Double-tap | Next personality, which says hello |
-| Tap BOOT | Next volume step |
+| Tap BOOT | Next volume step, out of all seven |
 | `mysticpickle.local` | The settings page, now with a **Battery** row |
 | Serial `/bat` | Battery now. `/bat 3870` calibrates it to what your meter reads at the battery, in mV |
 | Serial `/help` | The rest, as in Experiment 13 |
+
+## Hold the button while powering on
+Press the button and switch on, or switch on and press within 3 s, while the LED is teal (with the Serial Monitor open: within 1 s). Keep holding. **The LED tells you when to let go:**
+
+| LED | Held for | Let go now and you get |
+|---|---|---|
+| Blinking blue | Under 5 s | A normal start. The press is ignored, it is not a question |
+| Solid blue | 5-15 s | **Wi-Fi setup:** three notes, then a slow blue blink. Join `MysticPickle-setup` on your phone. The API key, personalities and volume stay, and so does the old Wi-Fi until you save a new one: to back out, switch off and on |
+| Red | 15-30 s | **Factory reset**, the same as `/factory`: erases Wi-Fi, key, volume, battery calibration and personalities, then restarts in Wi-Fi setup |
+| Off | 30 s | Nothing. It takes the button for stuck and starts normally. Also the way out if you went too far |
+
+It works the same when a press wakes it from deep sleep. With a battery too empty to start, it goes back to sleep instead.
+
+## Debugging
+The sketch prints a line with a time in ms (`[   12345]`) for everything that happens: button, mic level, what goes to Gemini (`->`), what comes back (`<-`), playback, Wi-Fi and every LED change. Set `PICKLE_DEBUG` to 0 at the top of the sketch to silence them. The Wi-Fi password, API key and session handle are never printed.
+
+| Type | You get |
+|---|---|
+| `/mic` | 5 s of mic level without Gemini, then bytes read against bytes expected, read errors, the clocks, raw words, and what is wrong, if anything |
+| `/tone` | A test tone, for the amp and speaker alone |
+| `hello` (any text) | A question without the mic. If this is answered out loud, Wi-Fi, Gemini and the amp all work |
+| `/state` | Connection, what was sent and received, the last message |
+
+| LED | Meaning |
+|---|---|
+| Teal | Starting up |
+| Slow blue blink | Wi-Fi setup: join `MysticPickle-setup` on your phone |
+| Steady yellow | Connecting to Wi-Fi or Gemini |
+| Red | Button held, listening. It does **not** prove the mic hears you: look at the level bar |
+| Blinking yellow | Your turn was sent, waiting for the answer |
+| Blue | Talking |
+| White flash | Volume changed by a tap |
+| Dim green | Ready. With orange flashes: battery low |
+| Steady dim amber | Not connected to Gemini. The next press connects |
+| Purple | The power dipped and it restarted |
 
 ## The battery
 Read every 250 ms, averaged over 4 s, printed every 30 s.
@@ -114,18 +152,24 @@ To switch the amp off when quiet, run a wire from **GPIO13** (row 3 on the j-sid
 ## If something goes wrong
 | What you see | What to do |
 |---|---|
+| Yellow blinking, then `ended the turn without an answer` or `no end of answer` | Look at the `whole turn: mic` line. `FLAT` means no signal: type `/mic`. A good level means the problem is on Gemini's side: the `<-` lines show what it said |
 | Nothing on battery, LED off | Switch on? Measure the rails (above). TP4056 OUT+ / OUT− swapped? Its protection may have tripped: plug its USB-C in for a moment to reset it |
 | `Battery: no reading` | GPIO2 wire or the divider. a5 should read half the battery |
 | `Battery` shows `USB power` on battery | The divider's top resistor goes to something other than VSYS |
 | Restarts when it talks loudly | Battery low or the volume too high for it. Charge, or turn down |
 | Goes to sleep right after waking | The battery is below 3.4 V: charge it |
 | Percent looks wrong | `/bat <what the meter reads at the battery>` |
+| The power-on hold does nothing | Was the LED blinking blue? If not, the press came too late or the button isn't reaching GPIO1. The Serial Monitor shows `power-on hold:` lines with the time held |
 | Anything about Wi-Fi, the page or Gemini | See [Experiment 13](../13-settings-page/README.md#if-something-goes-wrong) |
 
 ## Results (fill in)
 - [ ] Battery voltage by the meter, and what `/bat` said before calibrating:
 - [ ] Wake sound on switch-on? Time from switch-on to dim green:
 - [ ] A full conversation on battery: push-to-talk, interrupt, double-tap, all fine?
+- [ ] Power-on hold 5 s: Wi-Fi setup opens, key and personalities still there? Out of 5 tries:
+- [ ] Power-on hold 15 s: everything erased, back in Wi-Fi setup?
+- [ ] Power-on hold of 2 s: normal start, no question sent?
+- [ ] Single tap while quiet: 1, 2, 3 notes, each louder? Double-tap leaves the volume alone? Tap while talking only stops it?
 - [ ] Settings page shows the battery?
 - [ ] Any restart or brown-out at full volume on battery? Highest volume that is safe:
 - [ ] Reconnects by itself after you turn the router off and on?

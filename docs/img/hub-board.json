@@ -1,0 +1,180 @@
+{
+ "parts": [
+  {
+   "id": "top",
+   "part": "docs/img/parts/hub-board-top.fzp",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "cu",
+   "part": "docs/img/parts/hub-board-copper.fzp",
+   "x": 117.6,
+   "y": 0
+  },
+  {
+   "id": "btn",
+   "part": "docs/img/parts/hub-button.fzp",
+   "x": 14.73,
+   "y": 46.23
+  },
+  {
+   "id": "sw",
+   "part": "docs/img/parts/hub-switch.fzp",
+   "x": 30.03,
+   "y": 97.98
+  },
+  {
+   "id": "cap",
+   "part": "docs/img/parts/hub-cap.fzp",
+   "x": 68.73,
+   "y": 51.63
+  },
+  {
+   "id": "r1",
+   "part": "docs/img/parts/hub-r1.fzp",
+   "x": 191.73,
+   "y": 82.23
+  },
+  {
+   "id": "r2",
+   "part": "docs/img/parts/hub-r2.fzp",
+   "x": 191.73,
+   "y": 64.23
+  }
+ ],
+ "wires": [
+  {
+   "from": "cu.A6",
+   "to": "cu.to_A6",
+   "color": "black",
+   "via": [
+    [
+     205.23,
+     36.0
+    ]
+   ]
+  },
+  {
+   "from": "cu.A5",
+   "to": "cu.to_A5",
+   "color": "black",
+   "via": [
+    [
+     214.23,
+     27.0
+    ]
+   ]
+  },
+  {
+   "from": "cu.A4",
+   "to": "cu.to_A4",
+   "color": "black",
+   "via": [
+    [
+     223.23,
+     18.0
+    ]
+   ]
+  },
+  {
+   "from": "cu.A2",
+   "to": "cu.to_A2",
+   "color": "black",
+   "via": [
+    [
+     241.23,
+     36.0
+    ]
+   ]
+  },
+  {
+   "from": "cu.A3",
+   "to": "cu.to_A3",
+   "color": "black",
+   "via": [
+    [
+     232.23,
+     27.0
+    ]
+   ]
+  },
+  {
+   "from": "cu.F6",
+   "to": "cu.to_F6",
+   "color": "red",
+   "via": [
+    [
+     209.73,
+     96.63
+    ],
+    [
+     209.73,
+     130.27
+    ]
+   ]
+  },
+  {
+   "from": "cu.G6",
+   "to": "cu.to_G6",
+   "color": "red",
+   "via": [
+    [
+     205.23,
+     121.27
+    ]
+   ]
+  },
+  {
+   "from": "cu.C1",
+   "to": "cu.to_C1",
+   "color": "yellow"
+  },
+  {
+   "from": "cu.D3",
+   "to": "cu.to_D3",
+   "color": "cyan",
+   "via": [
+    [
+     241.23,
+     78.63
+    ],
+    [
+     241.23,
+     87.63
+    ]
+   ]
+  },
+  {
+   "from": "cu.F1",
+   "to": "cu.to_F1",
+   "color": "orange"
+  },
+  {
+   "from": "cu.F2",
+   "to": "cu.to_F2",
+   "color": "orange",
+   "via": [
+    [
+     241.23,
+     121.27
+    ]
+   ]
+  },
+  {
+   "from": "cu.F4",
+   "to": "cu.to_F4",
+   "color": "purple",
+   "via": [
+    [
+     227.73,
+     96.63
+    ],
+    [
+     227.73,
+     130.27
+    ]
+   ]
+  }
+ ]
+}

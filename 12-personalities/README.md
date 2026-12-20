@@ -11,7 +11,7 @@ They live in [data/personalities.json](data/personalities.json), which goes into
 | 1 | Mystic Pickle | Charon | en-US | 3 |
 | 2 | Grumpy Gherkin | Fenrir | en-US | 2 |
 | 3 | Sunny Cucumber | Puck | en-US | 2 |
-| 4 | Cornichon | Aoede | fr-FR | 3 |
+| 4 | Queen Dill (replaced the French Cornichon on 2026-12-20) | Kore | en-US | 2 |
 
 Each entry has `name`, `prompt` (who it is), `voice` (a Gemini voice name), `language` (a code such as `en-GB`) and `sentences` (the longest answer). Up to 8. `gemini-4-live` offers over 2000 voices; the names above are the classic ones. Google's docs list the rest.
 

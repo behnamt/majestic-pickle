@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2.32in" height="1.7in" viewBox="0 0 232 170">
+<g id="breadboard">
+<rect x="78" y="48" width="78.74" height="78.74" rx="2" fill="#c9a05a" stroke="#8a6a2f" stroke-width="0.8"/>
+<line x1="107.37" y1="117.37" x2="97.37" y2="117.37" stroke="#d62828" stroke-width="7" stroke-linecap="round"/>
+<line x1="97.37" y1="117.37" x2="97.37" y2="107.37" stroke="#d62828" stroke-width="7" stroke-linecap="round"/>
+<line x1="97.37" y1="107.37" x2="87.37" y2="107.37" stroke="#d62828" stroke-width="7" stroke-linecap="round"/>
+<line x1="87.37" y1="107.37" x2="87.37" y2="97.37" stroke="#d62828" stroke-width="7" stroke-linecap="round"/>
+<line x1="137.37" y1="57.37" x2="97.37" y2="57.37" stroke="#222222" stroke-width="7" stroke-linecap="round"/>
+<line x1="97.37" y1="57.37" x2="97.37" y2="67.37" stroke="#222222" stroke-width="7" stroke-linecap="round"/>
+<line x1="97.37" y1="67.37" x2="87.37" y2="67.37" stroke="#222222" stroke-width="7" stroke-linecap="round"/>
+<line x1="87.37" y1="67.37" x2="87.37" y2="77.37" stroke="#222222" stroke-width="7" stroke-linecap="round"/>
+<line x1="127.37" y1="97.37" x2="127.37" y2="77.37" stroke="#0fb5b5" stroke-width="7" stroke-linecap="round"/>
+<line x1="117.37" y1="117.37" x2="117.37" y2="107.37" stroke="#8e44ad" stroke-width="7" stroke-linecap="round"/>
+<line x1="147.37" y1="107.37" x2="137.37" y2="107.37" stroke="#ef7d00" stroke-width="7" stroke-linecap="round"/>
+<line x1="147.37" y1="87.37" x2="147.37" y2="77.37" stroke="#d9b800" stroke-width="7" stroke-linecap="round"/>
+<line x1="107.37" y1="117.37" x2="97.37" y2="117.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="97.37" y1="117.37" x2="97.37" y2="107.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="97.37" y1="107.37" x2="87.37" y2="107.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="87.37" y1="107.37" x2="87.37" y2="97.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="137.37" y1="57.37" x2="97.37" y2="57.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="97.37" y1="57.37" x2="97.37" y2="67.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="97.37" y1="67.37" x2="87.37" y2="67.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="87.37" y1="67.37" x2="87.37" y2="77.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="127.37" y1="97.37" x2="127.37" y2="77.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="117.37" y1="117.37" x2="117.37" y2="107.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="147.37" y1="107.37" x2="137.37" y2="107.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<line x1="147.37" y1="87.37" x2="147.37" y2="77.37" stroke="#d4d4d4" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="137.37" cy="57.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="137.37" cy="57.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="127.37" cy="57.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="127.37" cy="57.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="117.37" cy="57.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="117.37" cy="57.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="107.37" cy="57.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="107.37" cy="57.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="97.37" cy="57.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="97.37" cy="57.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="147.37" cy="67.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="147.37" cy="67.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="137.37" cy="67.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="137.37" cy="67.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="127.37" cy="67.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="127.37" cy="67.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="117.37" cy="67.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="117.37" cy="67.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="107.37" cy="67.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="107.37" cy="67.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="97.37" cy="67.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="97.37" cy="67.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="87.37" cy="67.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="87.37" cy="67.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="147.37" cy="77.37" r="3.4" fill="#dcdcdc" stroke="#d9b800" stroke-width="1.2"/><circle cx="147.37" cy="77.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="137.37" cy="77.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="137.37" cy="77.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="127.37" cy="77.37" r="3.4" fill="#dcdcdc" stroke="#0fb5b5" stroke-width="1.2"/><circle cx="127.37" cy="77.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="117.37" cy="77.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="117.37" cy="77.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="107.37" cy="77.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="107.37" cy="77.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="97.37" cy="77.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="97.37" cy="77.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="87.37" cy="77.37" r="3.4" fill="#dcdcdc" stroke="#222222" stroke-width="1.2"/><circle cx="87.37" cy="77.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="147.37" cy="87.37" r="3.4" fill="#dcdcdc" stroke="#d9b800" stroke-width="1.2"/><circle cx="147.37" cy="87.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="137.37" cy="87.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="137.37" cy="87.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="127.37" cy="87.37" r="3.4" fill="#dcdcdc" stroke="#0fb5b5" stroke-width="1.2"/><circle cx="127.37" cy="87.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="117.37" cy="87.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="117.37" cy="87.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="107.37" cy="87.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="107.37" cy="87.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="97.37" cy="87.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="97.37" cy="87.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="87.37" cy="87.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="87.37" cy="87.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="147.37" cy="97.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="147.37" cy="97.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="137.37" cy="97.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="137.37" cy="97.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="127.37" cy="97.37" r="3.4" fill="#dcdcdc" stroke="#0fb5b5" stroke-width="1.2"/><circle cx="127.37" cy="97.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="117.37" cy="97.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="117.37" cy="97.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="107.37" cy="97.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="107.37" cy="97.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="97.37" cy="97.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="97.37" cy="97.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="87.37" cy="97.37" r="3.4" fill="#dcdcdc" stroke="#d62828" stroke-width="1.2"/><circle cx="87.37" cy="97.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="147.37" cy="107.37" r="3.4" fill="#dcdcdc" stroke="#ef7d00" stroke-width="1.2"/><circle cx="147.37" cy="107.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="137.37" cy="107.37" r="3.4" fill="#dcdcdc" stroke="#ef7d00" stroke-width="1.2"/><circle cx="137.37" cy="107.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="127.37" cy="107.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="127.37" cy="107.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="117.37" cy="107.37" r="3.4" fill="#dcdcdc" stroke="#8e44ad" stroke-width="1.2"/><circle cx="117.37" cy="107.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="107.37" cy="107.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="107.37" cy="107.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="97.37" cy="107.37" r="3.4" fill="#dcdcdc" stroke="#d62828" stroke-width="1.2"/><circle cx="97.37" cy="107.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="87.37" cy="107.37" r="3.4" fill="#dcdcdc" stroke="#d62828" stroke-width="1.2"/><circle cx="87.37" cy="107.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="137.37" cy="117.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="137.37" cy="117.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="127.37" cy="117.37" r="3.4" fill="#dcdcdc" stroke="#a8976c" stroke-width="0.5"/><circle cx="127.37" cy="117.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="117.37" cy="117.37" r="3.4" fill="#dcdcdc" stroke="#8e44ad" stroke-width="1.2"/><circle cx="117.37" cy="117.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="107.37" cy="117.37" r="3.4" fill="#dcdcdc" stroke="#d62828" stroke-width="1.2"/><circle cx="107.37" cy="117.37" r="1.6" fill="#4a3a1a"/>
+<circle cx="97.37" cy="117.37" r="3.4" fill="#dcdcdc" stroke="#d62828" stroke-width="1.2"/><circle cx="97.37" cy="117.37" r="1.6" fill="#4a3a1a"/>
+<text x="147.37" y="52.40" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">1</text>
+<text x="147.37" y="125.34" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">1</text>
+<text x="80.90" y="58.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">A</text>
+<text x="153.84" y="58.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">A</text>
+<text x="137.37" y="125.34" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">2</text>
+<text x="80.90" y="68.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">B</text>
+<text x="153.84" y="68.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">B</text>
+<text x="127.37" y="125.34" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">3</text>
+<text x="80.90" y="78.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">C</text>
+<text x="117.37" y="125.34" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">4</text>
+<text x="80.90" y="88.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">D</text>
+<text x="153.84" y="88.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">D</text>
+<text x="107.37" y="125.34" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">5</text>
+<text x="80.90" y="98.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">E</text>
+<text x="80.90" y="108.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">F</text>
+<text x="87.37" y="52.40" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">7</text>
+<text x="87.37" y="125.34" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">7</text>
+<text x="80.90" y="118.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">G</text>
+<text x="153.84" y="118.87" font-family="DroidSans" font-size="4.2" fill="#222222" text-anchor="middle">G</text>
+<text x="117.37" y="4.80" font-family="DroidSans" font-size="6" fill="#222222" text-anchor="middle">2. Copper side: wires, resistors, bridges</text>
+<text x="117.37" y="11.00" font-family="DroidSans" font-size="4.4" fill="#222222" text-anchor="middle">turned over, so column 7 is on the left. Silver = solder bridge</text>
+<text x="67.00" y="41.70" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="end">Amp GND  [A6]</text>
+<text x="67.00" y="31.70" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="end">TP4056 OUT−  [A5]</text>
+<text x="67.00" y="21.70" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="end">S3-Zero GND  [A4]</text>
+<text x="167.74" y="41.70" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="start">[A2]  Mic L/R</text>
+<text x="167.74" y="31.70" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="start">[A3]  Mic GND</text>
+<text x="67.00" y="146.44" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="end">Amp VIN  [F6]</text>
+<text x="67.00" y="136.44" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="end">S3-Zero 5V  [G6]</text>
+<text x="167.74" y="79.07" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="start">[C1]  S3-Zero GPIO1</text>
+<text x="167.74" y="99.07" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="start">[D3]  S3-Zero GPIO2</text>
+<text x="167.74" y="109.07" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="start">[F1]  S3-Zero 3V3 (in)</text>
+<text x="167.74" y="136.44" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="start">[F2]  Mic VDD (out)</text>
+<text x="167.74" y="146.44" font-family="DroidSans" font-size="5" fill="#222222" text-anchor="start">[F4]  TP4056 OUT+</text>
+<rect x="8" y="153.74" width="7" height="3" fill="#d62828"/>
+<text x="17.00" y="157.14" font-family="DroidSans" font-size="4.6" fill="#222222" text-anchor="start">VSYS, 3.0-4.2 V</text>
+<rect x="80" y="153.74" width="7" height="3" fill="#222222"/>
+<text x="89.00" y="157.14" font-family="DroidSans" font-size="4.6" fill="#222222" text-anchor="start">GND</text>
+<rect x="152" y="153.74" width="7" height="3" fill="#8e44ad"/>
+<text x="161.00" y="157.14" font-family="DroidSans" font-size="4.6" fill="#222222" text-anchor="start">Battery before switch</text>
+<rect x="8" y="161.74" width="7" height="3" fill="#ef7d00"/>
+<text x="17.00" y="165.14" font-family="DroidSans" font-size="4.6" fill="#222222" text-anchor="start">3V3 for the mic ONLY</text>
+<rect x="80" y="161.74" width="7" height="3" fill="#0fb5b5"/>
+<text x="89.00" y="165.14" font-family="DroidSans" font-size="4.6" fill="#222222" text-anchor="start">Half battery</text>
+<rect x="152" y="161.74" width="7" height="3" fill="#d9b800"/>
+<text x="161.00" y="165.14" font-family="DroidSans" font-size="4.6" fill="#222222" text-anchor="start">Button</text>
+<circle id="connector0pin" cx="137.37" cy="57.37" r="0.5" fill="#4a3a1a"/><circle id="connector1pin" cx="127.37" cy="57.37" r="0.5" fill="#4a3a1a"/><circle id="connector2pin" cx="117.37" cy="57.37" r="0.5" fill="#4a3a1a"/><circle id="connector3pin" cx="107.37" cy="57.37" r="0.5" fill="#4a3a1a"/><circle id="connector4pin" cx="97.37" cy="57.37" r="0.5" fill="#4a3a1a"/><circle id="connector5pin" cx="147.37" cy="67.37" r="0.5" fill="#4a3a1a"/><circle id="connector6pin" cx="137.37" cy="67.37" r="0.5" fill="#4a3a1a"/><circle id="connector7pin" cx="127.37" cy="67.37" r="0.5" fill="#4a3a1a"/><circle id="connector8pin" cx="117.37" cy="67.37" r="0.5" fill="#4a3a1a"/><circle id="connector9pin" cx="107.37" cy="67.37" r="0.5" fill="#4a3a1a"/><circle id="connector10pin" cx="97.37" cy="67.37" r="0.5" fill="#4a3a1a"/><circle id="connector11pin" cx="87.37" cy="67.37" r="0.5" fill="#4a3a1a"/><circle id="connector12pin" cx="147.37" cy="77.37" r="0.5" fill="#4a3a1a"/><circle id="connector13pin" cx="137.37" cy="77.37" r="0.5" fill="#4a3a1a"/><circle id="connector14pin" cx="127.37" cy="77.37" r="0.5" fill="#4a3a1a"/><circle id="connector15pin" cx="117.37" cy="77.37" r="0.5" fill="#4a3a1a"/><circle id="connector16pin" cx="107.37" cy="77.37" r="0.5" fill="#4a3a1a"/><circle id="connector17pin" cx="97.37" cy="77.37" r="0.5" fill="#4a3a1a"/><circle id="connector18pin" cx="87.37" cy="77.37" r="0.5" fill="#4a3a1a"/><circle id="connector19pin" cx="147.37" cy="87.37" r="0.5" fill="#4a3a1a"/><circle id="connector20pin" cx="137.37" cy="87.37" r="0.5" fill="#4a3a1a"/><circle id="connector21pin" cx="127.37" cy="87.37" r="0.5" fill="#4a3a1a"/><circle id="connector22pin" cx="117.37" cy="87.37" r="0.5" fill="#4a3a1a"/><circle id="connector23pin" cx="107.37" cy="87.37" r="0.5" fill="#4a3a1a"/><circle id="connector24pin" cx="97.37" cy="87.37" r="0.5" fill="#4a3a1a"/><circle id="connector25pin" cx="87.37" cy="87.37" r="0.5" fill="#4a3a1a"/><circle id="connector26pin" cx="147.37" cy="97.37" r="0.5" fill="#4a3a1a"/><circle id="connector27pin" cx="137.37" cy="97.37" r="0.5" fill="#4a3a1a"/><circle id="connector28pin" cx="127.37" cy="97.37" r="0.5" fill="#4a3a1a"/><circle id="connector29pin" cx="117.37" cy="97.37" r="0.5" fill="#4a3a1a"/><circle id="connector30pin" cx="107.37" cy="97.37" r="0.5" fill="#4a3a1a"/><circle id="connector31pin" cx="97.37" cy="97.37" r="0.5" fill="#4a3a1a"/><circle id="connector32pin" cx="87.37" cy="97.37" r="0.5" fill="#4a3a1a"/><circle id="connector33pin" cx="147.37" cy="107.37" r="0.5" fill="#4a3a1a"/><circle id="connector34pin" cx="137.37" cy="107.37" r="0.5" fill="#4a3a1a"/><circle id="connector35pin" cx="127.37" cy="107.37" r="0.5" fill="#4a3a1a"/><circle id="connector36pin" cx="117.37" cy="107.37" r="0.5" fill="#4a3a1a"/><circle id="connector37pin" cx="107.37" cy="107.37" r="0.5" fill="#4a3a1a"/><circle id="connector38pin" cx="97.37" cy="107.37" r="0.5" fill="#4a3a1a"/><circle id="connector39pin" cx="87.37" cy="107.37" r="0.5" fill="#4a3a1a"/><circle id="connector40pin" cx="137.37" cy="117.37" r="0.5" fill="#4a3a1a"/><circle id="connector41pin" cx="127.37" cy="117.37" r="0.5" fill="#4a3a1a"/><circle id="connector42pin" cx="117.37" cy="117.37" r="0.5" fill="#4a3a1a"/><circle id="connector43pin" cx="107.37" cy="117.37" r="0.5" fill="#4a3a1a"/><circle id="connector44pin" cx="97.37" cy="117.37" r="0.5" fill="#4a3a1a"/><circle id="connector45pin" cx="70.00" cy="40.00" r="0.5" fill="#ffffff"/><circle id="connector46pin" cx="70.00" cy="30.00" r="0.5" fill="#ffffff"/><circle id="connector47pin" cx="70.00" cy="20.00" r="0.5" fill="#ffffff"/><circle id="connector48pin" cx="164.74" cy="40.00" r="0.5" fill="#ffffff"/><circle id="connector49pin" cx="164.74" cy="30.00" r="0.5" fill="#ffffff"/><circle id="connector50pin" cx="70.00" cy="144.74" r="0.5" fill="#ffffff"/><circle id="connector51pin" cx="70.00" cy="134.74" r="0.5" fill="#ffffff"/><circle id="connector52pin" cx="164.74" cy="77.37" r="0.5" fill="#ffffff"/><circle id="connector53pin" cx="164.74" cy="97.37" r="0.5" fill="#ffffff"/><circle id="connector54pin" cx="164.74" cy="107.37" r="0.5" fill="#ffffff"/><circle id="connector55pin" cx="164.74" cy="134.74" r="0.5" fill="#ffffff"/><circle id="connector56pin" cx="164.74" cy="144.74" r="0.5" fill="#ffffff"/>
+</g>
+</svg>

@@ -97,6 +97,46 @@ std::atomic<bool> speaking{false};     // reply audio is going to the speaker
 std::atomic<bool> flushWanted{false};
 std::atomic<uint32_t> flushPos{0};
 
+// What the mic delivered since the last takeMicStats(), measured before the gain.
+struct MicStats {
+  float squares = 0, peak = 0;             // after the high-pass, full scale 32768
+  int32_t rawMin = INT32_MAX, rawMax = INT32_MIN;  // the mic's own 24-bit numbers
+  uint32_t samples = 0, clipped = 0;
+
+  void add(const MicStats &o) {
+    squares += o.squares;
+    peak = max(peak, o.peak);
+    rawMin = min(rawMin, o.rawMin);
+    rawMax = max(rawMax, o.rawMax);
+    samples += o.samples;
+    clipped += o.clipped;
+  }
+  static float db(float level) { return level < 0.01f ? -130.0f : 20 * log10f(level / 32768); }
+  float rmsDb() const { return samples ? db(sqrtf(squares / samples)) : -130.0f; }
+  float peakDb() const { return db(peak); }
+  bool flat() const { return samples && rawMin == rawMax; }  // a live mic always has some noise
+};
+MicStats micStats;
+portMUX_TYPE micStatsLock = portMUX_INITIALIZER_UNLOCKED;
+int32_t micWords[8];                         // raw I2S words, copied when micGrab is set
+std::atomic<bool> micGrab{false};
+std::atomic<uint32_t> micReadErrors{0};      // the I2S port gave nothing
+std::atomic<int> micSlot{0}, micSlotWanted{0};  // 0 left (L/R on GND), 1 right. Only /mic changes it.
+
+MicStats takeMicStats() {
+  portENTER_CRITICAL(&micStatsLock);
+  MicStats s = micStats;
+  micStats = MicStats();
+  portEXIT_CRITICAL(&micStatsLock);
+  return s;
+}
+
+bool beginMic(int slot) {
+  mic.setPins(MIC_SCK, MIC_WS, -1, MIC_SD);
+  return mic.begin(I2S_MODE_STD, MIC_RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO,
+                   slot ? I2S_STD_SLOT_RIGHT : I2S_STD_SLOT_LEFT);
+}
+
 // Stops the reply now: everything queued so far is dropped.
 void stopSpeaker() {
   flushPos = speakerRing.head.load();
@@ -111,17 +151,38 @@ void micTask(void *) {
   talk.begin();
 
   while (true) {
+    int slot = micSlotWanted.load();
+    if (slot != micSlot.load()) {
+      mic.end();
+      if (!beginMic(slot)) micReadErrors++;
+      micSlot = slot;
+    }
     if (mic.readBytes((char *)raw, sizeof(raw)) != sizeof(raw)) {
+      micReadErrors++;
       delay(1);
       continue;
     }
     const float gain = 1 << (gainStep.load() - 1);
+    MicStats now;
     for (size_t i = 0; i < MIC_BLOCK; i++) {
       float x = (raw[i] >> 8) / 256.0f;  // the mic's 24 bits, full scale 32768
       hpOut = x - hpIn + HP_R * hpOut;
       hpIn = x;
+      now.squares += hpOut * hpOut;
+      now.peak = max(now.peak, fabsf(hpOut));
+      now.rawMin = min<int32_t>(now.rawMin, raw[i] >> 8);
+      now.rawMax = max<int32_t>(now.rawMax, raw[i] >> 8);
+      if (fabsf(hpOut * gain) > 32767.0f) now.clipped++;
       block[i] = (int16_t)constrain(hpOut * gain, -32768.0f, 32767.0f);
     }
+    now.samples = MIC_BLOCK;
+    portENTER_CRITICAL(&micStatsLock);
+    micStats.add(now);
+    if (micGrab.load()) {
+      memcpy(micWords, raw, sizeof(micWords));
+      micGrab = false;  // last: it tells the reader the words are there
+    }
+    portEXIT_CRITICAL(&micStatsLock);
     if (talk.update()) {
       if (talk.down) {
         pressPos = micRing.head.load();
@@ -193,8 +254,7 @@ const char *startAudio() {
   if (!micRing.begin(256 * 1024) || !speakerRing.begin(1024 * 1024)) {  // 8 s and 21 s
     return "No PSRAM: set PSRAM to Enabled in the Tools menu and upload again.";
   }
-  mic.setPins(MIC_SCK, MIC_WS, -1, MIC_SD);
-  if (!mic.begin(I2S_MODE_STD, MIC_RATE, I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_MONO, I2S_STD_SLOT_LEFT)) {
+  if (!beginMic(0)) {
     return "The mic's I2S port failed to start.";
   }
 #if USE_AMP_SD

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.3" moduleId="mystic-pickle-hub-cap">
+ <version>1</version>
+ <title>100 uF electrolytic, lying flat</title>
+ <properties><property name="family">hub board</property></properties>
+ <views>
+  <breadboardView><layers image="breadboard/hub-cap.svg"><layer layerId="breadboard"/></layers></breadboardView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="minus" type="male"><views><breadboardView><p layer="breadboard" svgId="connector0pin"/></breadboardView></views></connector>
+  <connector id="connector1" name="plus" type="male"><views><breadboardView><p layer="breadboard" svgId="connector1pin"/></breadboardView></views></connector>
+ </connectors>
+</module>
