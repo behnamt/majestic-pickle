@@ -354,6 +354,22 @@ void watchChanges() {
   }
 }
 
+// /bat raw: what GPIO2 really sees, every 500 ms for 5 s. Only looks: the warnings are not touched.
+void testBattery() {
+  Serial.printf("Battery pin GPIO%d, calibration x%.3f. Under 1000 mV = no reading, over %lu = USB power.\n",
+                BATT_PIN, battery.scale, (unsigned long)BATT_USB_MV);
+  for (int i = 0; i < 10; i++) {
+    int raw = analogRead(BATT_PIN);
+    uint32_t pin = analogReadMilliVolts(BATT_PIN);
+    uint32_t mv = (uint32_t)(pin * 2 * battery.scale);
+    Serial.printf("  raw %4d of 4095, pin %4lu mV, battery %4lu mV -> %s\n", raw, (unsigned long)pin, (unsigned long)mv,
+                  mv < 1000 ? "no reading" : mv > BATT_USB_MV ? "USB power" : mv < BATT_EMPTY_MV ? "empty"
+                  : mv < BATT_LOW_MV ? "low" : "battery OK");
+    delay(500);
+  }
+  Serial.printf("The pickle's own average: %s\n", battery.describe().c_str());
+}
+
 // /mic: five seconds of level, then one second of the other channel. Gemini is not involved.
 MicStats measureMic(uint32_t ms, bool show) {
   MicStats all;
@@ -1008,6 +1024,7 @@ void printHelp() {
     "  /p            list personalities; /p 2 switches to number 2; /p reload re-reads the file\n"
     "  /web          the address of the settings page\n"
     "  /bat          battery now; /bat 3870 calibrates to what your multimeter reads, in mV\n"
+    "  /bat raw      5 s of readings from the battery pin, to find a wiring fault\n"
     "  /factory      erase Wi-Fi, key and personalities, and start setup again\n"
     "  /mute         speaker off or on: answers as text only\n"
     "  /pre 0-500    ms of reply collected before it starts playing (starts at 200)\n"
@@ -1077,6 +1094,8 @@ void handleLine(String line) {
     Serial.printf("A tap %s tell Gemini to stop.\n", cancelOnTap ? "will also" : "will not");
   } else if (cmd == "/stats") {
     printStats();
+  } else if (cmd == "/bat" && arg == "raw") {
+    testBattery();
   } else if (cmd == "/bat") {
     if (arg.toInt() > 2500 && arg.toInt() < 4500 && !battery.usb()) {
       float cal = battery.scale * arg.toInt() / max<uint32_t>(battery.mv, 1);

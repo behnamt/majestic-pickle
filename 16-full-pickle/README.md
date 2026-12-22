@@ -119,6 +119,7 @@ The sketch prints a line with a time in ms (`[   12345]`) for everything that ha
 | `/mic` | 5 s of mic level without Gemini, then bytes read against bytes expected, read errors, the clocks, raw words, and what is wrong, if anything |
 | `/tone` | A test tone, for the amp and speaker alone |
 | `hello` (any text) | A question without the mic. If this is answered out loud, Wi-Fi, Gemini and the amp all work |
+| `/bat raw` | 5 s of raw readings from the battery pin. With USB in and the battery off, a good divider shows about 2500 mV at the pin and `USB power` |
 | `/state` | Connection, what was sent and received, the last message |
 
 | LED | Meaning |

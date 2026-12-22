@@ -86,7 +86,7 @@ async function status(){
   const rows=[['Mode',s.mode=='ap'?'Setup (own Wi-Fi “MysticPickle-setup”)':'Connected to '+s.ssid],
    ['Address',s.ip+' or mysticpickle.local'],['Signal',s.rssi?s.rssi+' dBm':'–'],
    ['Gemini',s.gemini?'ready':'not connected'],
-   ['Battery',s.power=='usb'?'on USB power ('+s.batt+' mV on the rail)':s.power=='none'?'no reading':s.batt+' mV, about '+s.pct+' %'+(s.power=='low'?' – LOW, volume held at 40 %':'')],['Model',s.model],['Personality',s.who],
+   ['Battery',s.power=='usb'?'on USB power ('+s.batt+' mV on the rail)':s.power=='none'?'no reading ('+s.batt+' mV): check the divider on GPIO2':s.batt+' mV, about '+s.pct+' %'+(s.power=='low'?' – LOW, volume held at 40 %':'')],['Model',s.model],['Personality',s.who],
    ['Memory',`heap ${s.heap} KB, PSRAM ${s.psram} KB free`],['Up',Math.round(s.up/60)+' min'],['Build',s.build]];
   $('#status').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
   document.body.dataset.mode=s.mode;document.body.dataset.key=s.hasKey?1:0;
